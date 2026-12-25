@@ -22,6 +22,8 @@ git pull
 npm run dev
 ```
 
+`better-sqlite3` ships a prebuild. The repo `.npmrc` sets `ignore-scripts=true` so install does not compile native addons on machines without a C++ toolchain.
+
 The local app reads `data/catalog.json` and builds a SQLite index. It does not scrape.
 
 ## Collect data
@@ -55,7 +57,7 @@ Prefer RSS or a public API. Store metadata, short excerpts, quotes, and links on
 
 ## Logo
 
-The header currently uses the AI HUB wordmark. Finished logo files belong in `public/brand/`.
+The header mark and browser icons come from the provided favicon pack. Files live in `public/` (`favicon.ico`, `favicon.svg`, PNG sizes, Apple touch icon, PWA icons, and the web manifest).
 
 ## Scripts
 

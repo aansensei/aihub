@@ -12,6 +12,9 @@ test("main screens render without console errors", async ({ page }) => {
     await page.goto(path);
     await expect(page.locator("main")).toBeVisible();
   }
+  await page.goto("/");
+  await expect(page.locator("link[rel='icon'][href='/favicon.svg']")).toHaveCount(1);
+  await expect(page.locator(".brand-mark")).toBeVisible();
   await page.keyboard.press("Control+K");
   await expect(page.getByRole("dialog")).toBeVisible();
   expect(errors, errors.join("\n")).toEqual([]);

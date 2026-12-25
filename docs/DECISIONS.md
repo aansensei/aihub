@@ -6,5 +6,7 @@
 - Radar cards without an LLM key are extracted from source titles and excerpts. Missing fields are marked `unknown`. Quotes must appear in the source text.
 - Cohere, Meta AI, and xAI use public community feeds from Olshansk/rss-feeds because the official sites have no usable RSS.
 - Uber, LinkedIn, and sites that block automated clients are listed as failed or skipped. No bypass.
-- The header currently shows the AI HUB wordmark. The logo file slot is `public/brand/` and waits for AanSensei's zip.
+- Header and favicon assets are the files from AanSensei's zip, served from `public/` without redrawing.
+- `.npmrc` sets `ignore-scripts=true` because npm still invokes node-gyp for `better-sqlite3` even though the package ships a prebuild and this machine has no Visual Studio toolchain.
+- Radar extraction without an LLM keeps a blog only when a source sentence contains a problem hint.
 - Pixel art from the cyan fantasy kit is replaced with oil-stroke PNGs, keeping the cyan palette, day/night split, and motion rules.

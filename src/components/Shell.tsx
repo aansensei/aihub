@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -52,10 +53,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <>
       <header className="top">
         <Link className="brand" href="/">
-          {/* Slot for the mark AanSensei will provide. Wordmark stays until that file exists. */}
-          <span className="brand-mark" data-logo-slot="header" hidden />
-          <strong>{t.brand}</strong>
-          <span>{t.place}</span>
+          <Image className="brand-mark" src="/favicon.svg" alt="" width={44} height={44} unoptimized />
+          <span className="brand-text">
+            <strong>{t.brand}</strong>
+            <span>{t.place}</span>
+          </span>
         </Link>
         <nav className="pages" aria-label="Primary">
           {LINKS.map(([href, key]) => (
@@ -78,8 +80,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </header>
       <main>{children}</main>
       <nav className="mobile-nav panel" aria-label="Mobile">
-        {LINKS.slice(0, 6).map(([href, key]) => (
-          <Link key={href} className="btn" href={href}>
+        {LINKS.map(([href, key]) => (
+          <Link key={href} className="btn" href={href} aria-current={path === href ? "page" : undefined}>
             {t[key]}
           </Link>
         ))}

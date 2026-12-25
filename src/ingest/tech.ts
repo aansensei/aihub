@@ -13,6 +13,10 @@ export async function fetchHackerNews(): Promise<HubItem[]> {
     if (!hit.title) return [];
     const url = hit.url || `https://news.ycombinator.com/item?id=${hit.objectID}`;
     const body = stripHtml(hit.story_text || hit.title);
+    // Date search still returns loosely related stories, so keep AI titles only.
+    if (!/\b(ai|llm|gpt|model|neural|openai|anthropic|hugging|transformer|machine learning)\b/i.test(`${hit.title} ${body}`)) {
+      return [];
+    }
     return [{
       id: itemId("hn", url),
       kind: "tech" as const,
@@ -31,7 +35,7 @@ export async function fetchHackerNews(): Promise<HubItem[]> {
 
 export async function fetchGithubRising(): Promise<HubItem[]> {
   const since = new Date(Date.now() - 21 * 24 * 3600 * 1000).toISOString().slice(0, 10);
-  const q = encodeURIComponent(`created:>${since} stars:>40`);
+  const q = encodeURIComponent(`created:>${since} stars:>40 (llm OR "machine learning" OR transformer OR topic:llm OR topic:machine-learning)`);
   const data = await fetchJson<{ items: GhRepo[] }>(`https://api.github.com/search/repositories?q=${q}&sort=stars&order=desc&per_page=30`);
   return (data.items ?? []).map((repo) => ({
     id: itemId("github-search", repo.html_url),

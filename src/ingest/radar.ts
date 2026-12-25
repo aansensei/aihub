@@ -1,12 +1,13 @@
-import { firstSentence, clip } from "../lib/sanitize";
+import { clip } from "../lib/sanitize";
 import { sha1 } from "../lib/hash";
 import type { HubItem, RadarCluster, RadarItem } from "../lib/types";
 
 const PROBLEM_HINTS = [
-  "latency", "cost", "scale", "scaling", "bottleneck", "fail", "failure", "outage",
-  "hallucin", "eval", "safety", "privacy", "security", "cold start", "throughput",
-  "memory", "gpu", "serving", "retrieval", "drift", "bias", "alignment", "reliab",
-  "challenge", "problem", "need", "hard", "slow", "expensive", "incident",
+  "latency", "bottleneck", "outage", "hallucin", "privacy", "security",
+  "cold start", "throughput", "incident", "challenge", "problem",
+  "failure", "limitation", "does not scale", "too slow", "too expensive",
+  "we need", "still missing", "unsolved", "cannot", "unable to",
+  "reliab", "alignment", "eval gap", "memory pressure",
 ];
 
 /** Quotes must appear in the source text after whitespace is normalized. */
@@ -21,16 +22,29 @@ function looksLikeProblem(text: string): boolean {
   return PROBLEM_HINTS.some((hint) => hay.includes(hint));
 }
 
+function sentences(text: string): string[] {
+  return text
+    .split(/(?<=[.!?])\s+/)
+    .map((part) => part.replace(/\s+/g, " ").trim())
+    .filter((part) => part.length >= 24);
+}
+
+export function problemSentence(text: string): string | undefined {
+  return sentences(text).find((part) => looksLikeProblem(part));
+}
+
 export function extractRadar(items: HubItem[]): { radar: RadarItem[]; clusters: RadarCluster[] } {
   const radar: RadarItem[] = [];
   for (const item of items) {
     if (item.kind !== "blog" && item.kind !== "job") continue;
     const text = `${item.title}. ${item.body}`;
-    if (!looksLikeProblem(text) && !item.hiringSignal) continue;
-    const quote = item.quote && quoteInSource(item.quote, text) ? item.quote : firstSentence(item.body || item.title);
+    const found = problemSentence(text);
+    if (item.kind === "blog" && !found) continue;
+    if (item.kind === "job" && !item.hiringSignal) continue;
+    const quote = item.quote && quoteInSource(item.quote, text) ? item.quote : found || item.title;
     if (!quoteInSource(quote, text) && !quoteInSource(quote, item.title)) continue;
     const company = item.company || item.sourceName;
-    const problem = clip(item.title, 180);
+    const problem = clip(item.hiringSignal ? item.title : found || item.title, 180);
     radar.push({
       id: `radar-${item.id}`,
       clusterId: "",
@@ -38,7 +52,7 @@ export function extractRadar(items: HubItem[]): { radar: RadarItem[]; clusters: 
       problem,
       whyPain: item.hiringSignal
         ? "Hiring signal: the company is staffing this area."
-        : clip(item.excerpt, 220),
+        : clip(found || item.excerpt, 220),
       tried: clip(item.excerpt, 220),
       missing: "unknown",
       skills: item.topics,

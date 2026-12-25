@@ -133,7 +133,7 @@ export async function fetchModelsDev(): Promise<ModelRecord[]> {
         priceIn: model.cost?.input,
         priceOut: model.cost?.output,
         benchmarks: [],
-        url: "https://models.dev",
+        url: `https://models.dev/${vendor}/${id}`,
         sourceId: "models-dev",
       });
     }

@@ -20,6 +20,7 @@ export function RadarClient({ cards }: { cards: RadarItem[] }) {
           </button>
         ))}
       </div>
+      {shown.length === 0 ? <p className="panel">{t.radarEmpty}</p> : null}
       <div className="grid cards">
         {shown.map((card) => (
           <article key={card.id} className="panel card">
@@ -35,6 +36,7 @@ export function RadarClient({ cards }: { cards: RadarItem[] }) {
             <p>
               {t.unknown}: {card.missing}
             </p>
+            {card.skills.length ? <p className="quiet">{card.skills.join(" · ")}</p> : null}
             <p className="readable">{card.developerMove}</p>
             <blockquote className="readable">“{card.quote}”</blockquote>
             <a href={card.url} target="_blank" rel="noreferrer">

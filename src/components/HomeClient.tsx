@@ -7,18 +7,20 @@ import { useCopy, usePrefs } from "./Providers";
 
 export function HomeClient({
   items,
+  recent,
   finding,
   topics,
   meta,
 }: {
   items: HubItem[];
+  recent: HubItem[];
   finding?: HubItem;
   topics: { topic: string; count: number }[];
   meta: { paperCount14d?: number; sourceOk?: number; tokensUsed?: number; tokenCap?: number } | null;
 }) {
   const t = useCopy();
   const { lastVisit } = usePrefs();
-  const fresh = items.filter((item) => new Date(item.publishedAt).getTime() > lastVisit);
+  const fresh = recent.filter((item) => new Date(item.publishedAt).getTime() > lastVisit);
   const worth = items.slice(0, 5);
 
   return (

@@ -13,7 +13,7 @@ export function SavedClient({ items }: { items: HubItem[] }) {
   return (
     <section className="grid">
       <h1>{t.saved}</h1>
-      {shown.length === 0 ? <p className="panel">{t.empty}</p> : shown.map((item) => <ItemCard key={item.id} item={item} />)}
+      {shown.length === 0 ? <p className="panel">{t.savedEmpty}</p> : shown.map((item) => <ItemCard key={item.id} item={item} />)}
     </section>
   );
 }

@@ -7,8 +7,11 @@ export default function TodayPage() {
   if (!catalogExists()) {
     return <section className="panel"><p>No catalog yet. Run the ingest workflow on GitHub, then git pull.</p></section>;
   }
-  const items = listItems(undefined, 40);
-  const finding = items[0];
+  const papers = listItems("paper", 20);
+  const blogs = listItems("blog", 20);
+  const recent = [...papers, ...blogs].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const finding = recent[0];
+  const worth = recent.slice(0, 5);
   const meta = getMeta();
-  return <HomeClient items={items} finding={finding} topics={topicCounts()} meta={meta} />;
+  return <HomeClient items={worth} recent={recent} finding={finding} topics={topicCounts()} meta={meta} />;
 }

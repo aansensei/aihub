@@ -10,6 +10,7 @@ test-results/
 coverage/
 out/
 *.tsbuildinfo
+.tmp-favicon/
 
 # Local only: chat log and design references stay off the public repo.
 docs/CHAT.md

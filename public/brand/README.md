@@ -1,10 +1,6 @@
-# Brand slot
+# Brand files
 
-Drop the finished logo files here when they are ready.
+These files come from AanSensei's favicon pack. Do not redraw them.
 
-Expected names:
-
-- `logo.svg` for the header mark
-- `favicon.ico` or `icon.png` for the app icon
-
-Until those files exist, the header shows the AI HUB wordmark only.
+- `logo.svg` is a copy of `/favicon.svg` for the header mark.
+- Favicon, Apple touch, PWA, and Safari pinned-tab files live in `public/`.
