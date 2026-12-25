@@ -26,9 +26,10 @@ export function loadCatalogFile(): Catalog | null {
 
 export function ensureIndex(): Database.Database {
   if (!db) db = open();
+  // A fresh .data/hub.db has no meta table until schema exists.
+  initSchema(db);
   const catalog = loadCatalogFile();
   if (!catalog) {
-    initSchema(db);
     return db;
   }
   const catalogMtime = statSync(CATALOG_PATH).mtimeMs;

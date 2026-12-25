@@ -14,19 +14,16 @@
 - Screenshots saved for every screen at desktop and mobile, day and night, plus reduced motion.
 - Lighthouse: Performance 99, Accessibility 96.
 
-## In progress
-
-- Re-run ingest on GitHub so radar, tech filters, and models.dev URLs land in `data/`.
-
 ## Remaining
 
 - LLM key is not set. Summaries stay as source excerpts labeled with no AI summary.
-- Radar cards in the current catalog were extracted before the tighter problem-sentence filter.
-- Design critique is below 9/10 on radar noise and the dense model timeline until the new catalog lands.
+- Radar without an LLM still uses source sentences, so some cards read like blog leads rather than plain-language problems.
+- Design critique is not yet 9/10 on every screen. Radar and the model timeline remain the weakest.
 
 ## Evidence
 
 - Sources: 45 ok, 4 failed or skipped (Uber 406, LinkedIn HTML, DeepSeek site, Moonshot site).
-- Catalog: 597 papers in 14 days, 2645 models in 90 days, 827 radar cards, 3776 items. LLM unused.
+- Catalog after the second ingest: 597 papers in 14 days, 2645 models in 90 days, 405 radar cards, 6164 items. LLM unused.
+- Fresh SQLite index now creates schema before reading `meta`, so CI builds with a catalog and an empty `.data/` directory.
 - Favicon zip hashes match `public/` copies.
 - `docs/sample-checks.json`, `docs/lighthouse.json`, `docs/screenshots/`.
