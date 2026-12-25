@@ -1,7 +1,8 @@
 import Database from "better-sqlite3";
 import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
-import type { Catalog, HubItem, ModelRecord, RadarItem, SourceStatus, TrendPoint } from "./types";
+import { extractRadar } from "../ingest/radar";
+import type { Catalog, HubItem, ModelRecord, RadarCluster, RadarItem, SourceStatus, TrendPoint } from "./types";
 
 const DB_PATH = path.join(process.cwd(), ".data", "hub.db");
 const CATALOG_PATH = path.join(process.cwd(), "data", "catalog.json");
@@ -93,7 +94,10 @@ function rebuild(instance: Database.Database, catalog: Catalog, mtime: number) {
     const insertModel = instance.prepare("INSERT INTO models (id, payload, released_at) VALUES (?, ?, ?)");
     for (const model of catalog.models) insertModel.run(model.id, JSON.stringify(model), model.releasedAt);
     const insertRadar = instance.prepare("INSERT INTO radar (id, payload, cluster_id) VALUES (?, ?, ?)");
-    for (const card of catalog.radar) insertRadar.run(card.id, JSON.stringify(card), card.clusterId);
+    // Rebuild cards from stored source text so a tighter extractor does not wait on a new scrape.
+    const radarPack = extractRadar(catalog.items);
+    for (const card of radarPack.radar) insertRadar.run(card.id, JSON.stringify(card), card.clusterId);
+    instance.prepare("INSERT INTO meta (key, value) VALUES ('clusters', ?)").run(JSON.stringify(radarPack.clusters));
     const insertSource = instance.prepare("INSERT INTO sources (id, payload) VALUES (?, ?)");
     for (const source of catalog.sources) insertSource.run(source.id, JSON.stringify(source));
     const insertTrend = instance.prepare("INSERT INTO trends (topic, week, count) VALUES (?, ?, ?)");
@@ -153,9 +157,26 @@ export function listModels(): ModelRecord[] {
   );
 }
 
+function filledCount(card: RadarItem): number {
+  return Number(card.whyPain !== "unknown") + Number(card.tried !== "unknown") + Number(card.missing !== "unknown");
+}
+
 export function listRadar(): RadarItem[] {
   const instance = ensureIndex();
-  return (instance.prepare("SELECT payload FROM radar").all() as { payload: string }[]).map((row) => JSON.parse(row.payload) as RadarItem);
+  const cards = (instance.prepare("SELECT payload FROM radar").all() as { payload: string }[]).map((row) => JSON.parse(row.payload) as RadarItem);
+  return cards.sort((a, b) => {
+    const hiring = Number(Boolean(a.hiringSignal)) - Number(Boolean(b.hiringSignal));
+    if (hiring) return hiring;
+    const filled = filledCount(b) - filledCount(a);
+    if (filled) return filled;
+    return (b.publishedAt || "").localeCompare(a.publishedAt || "");
+  });
+}
+
+export function listClusters(): RadarCluster[] {
+  const instance = ensureIndex();
+  const row = instance.prepare("SELECT value FROM meta WHERE key = 'clusters'").get() as { value: string } | undefined;
+  return row ? (JSON.parse(row.value) as RadarCluster[]) : [];
 }
 
 export function listSources(): SourceStatus[] {

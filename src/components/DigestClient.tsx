@@ -26,9 +26,30 @@ export function DigestClient({ items, radar }: { items: HubItem[]; radar: RadarI
   }
 
   return (
-    <section className="panel grid">
+    <section className="grid">
       <h1>{t.digest}</h1>
-      <pre className="readable">{md}</pre>
+      <p className="quiet">{t.digestLead}</p>
+      <section className="panel grid">
+        <h2>{t.radar}</h2>
+        {radar.map((card) => (
+          <article key={card.id} className="card">
+            <p className="radar-company">{card.company}</p>
+            <h3>{card.problem}</h3>
+            {card.quote !== card.problem ? <blockquote className="readable">“{card.quote}”</blockquote> : null}
+            <a href={card.url} target="_blank" rel="noreferrer">{t.source}</a>
+          </article>
+        ))}
+      </section>
+      <section className="panel grid">
+        <h2>{t.worth}</h2>
+        {items.slice(0, 12).map((item) => (
+          <article key={item.id} className="card">
+            <p className="quiet">{item.sourceName}</p>
+            <h3>{item.title}</h3>
+            <a href={item.url} target="_blank" rel="noreferrer">{t.source}</a>
+          </article>
+        ))}
+      </section>
       <button className="btn main" type="button" onClick={download}>
         {t.exportMd}
       </button>

@@ -1,26 +1,15 @@
 import { catalogExists, listTrends } from "@/lib/db";
+import { TrendsClient } from "@/components/TrendsClient";
 
 export const dynamic = "force-dynamic";
 
 export default function TrendsPage() {
   if (!catalogExists()) return <section className="panel"><p>No catalog yet.</p></section>;
   const trends = listTrends();
-  const latestWeek = trends[0]?.week;
-  const rows = trends.filter((row) => row.week === latestWeek);
-  const max = Math.max(1, ...rows.map((row) => row.count));
-  return (
-    <section className="panel grid">
-      <h1>Trends</h1>
-      <p className="quiet">Week starting {latestWeek ?? "n/a"}. Counts come from collected items only.</p>
-      {rows.map((row) => (
-        <div className="trend-row" key={`${row.topic}-${row.week}`}>
-          <span>{row.topic}</span>
-          <div className="bar">
-            <i style={{ width: `${(row.count / max) * 100}%` }} />
-          </div>
-          <span>{row.count}</span>
-        </div>
-      ))}
-    </section>
-  );
+  const weeks = [...new Set(trends.map((row) => row.week))].sort();
+  const latestWeek = weeks.at(-1);
+  const previousWeek = weeks.at(-2);
+  const rows = trends.filter((row) => row.week === latestWeek).sort((a, b) => b.count - a.count);
+  const previous = trends.filter((row) => row.week === previousWeek);
+  return <TrendsClient rows={rows} previous={previous} week={latestWeek} previousWeek={previousWeek} />;
 }

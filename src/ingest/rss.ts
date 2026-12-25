@@ -45,7 +45,8 @@ export async function readFeed(source: FeedSource): Promise<HubItem[]> {
     const url = entry.link || entry.guid;
     const title = entry.title?.trim();
     if (!url || !title) return [];
-    const body = stripHtml(entry.contentSnippet || entry.content || entry.summary || title);
+    // Full content is longer than the snippet, so Radar can quote more than a lead.
+    const body = stripHtml(entry.content || entry.contentSnippet || entry.summary || title);
     return [makeBlogItem(source, title, url, toIso(entry.isoDate || entry.pubDate), body)];
   });
 }

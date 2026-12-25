@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { ModelRecord } from "@/lib/types";
 import { useCopy } from "./Providers";
 
@@ -14,11 +14,31 @@ export function ModelsClient({ models }: { models: ModelRecord[] }) {
     setPicked((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length >= 4 ? cur : [...cur, id]));
   }
 
-  const compared = models.filter((m) => picked.includes(m.id));
+  const compared = models.filter((model) => picked.includes(model.id));
+  const groups = useMemo(() => {
+    const map = new Map<string, ModelRecord[]>();
+    for (const model of models) {
+      const day = model.releasedAt.slice(0, 10);
+      const list = map.get(day) ?? [];
+      list.push(model);
+      map.set(day, list);
+    }
+    return [...map.entries()];
+  }, [models]);
+
+  function weights(model: ModelRecord) {
+    if (model.openWeights === true) return t.openWeights;
+    if (model.openWeights === false) return t.closedWeights;
+    return t.unknown;
+  }
 
   return (
     <section className="grid">
       <h1>{t.models}</h1>
+      <p>
+        <span className="giant">{models.length}</span> {t.modelCount}
+      </p>
+      <p className="quiet">{t.modelsLead}</p>
       <div
         className="timeline"
         ref={scroller}
@@ -50,46 +70,81 @@ export function ModelsClient({ models }: { models: ModelRecord[] }) {
           if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(step);
         }}
       >
-        {models.map((model) => (
-          <article key={model.id} className="panel card">
-            <div className="meta">
-              <span>{model.vendor}</span>
-              <span>{new Date(model.releasedAt).toLocaleDateString()}</span>
+        {groups.map(([day, rows]) => (
+          <div key={day} className="timeline-day">
+            <p className="timeline-date">{day}</p>
+            <div className="timeline-cards">
+              {rows.map((model) => (
+                <article key={model.id} className={`panel card model-card${picked.includes(model.id) ? " picked" : ""}`}>
+                  <div className="meta">
+                    <span>{model.vendor}</span>
+                    <span>{model.sourceId}</span>
+                  </div>
+                  <h2>{model.name}</h2>
+                  <p className="quiet">{model.kind}</p>
+                  <p>{t.context}: {model.contextTokens ?? t.unknown}</p>
+                  <p>{t.price}: {model.priceIn ?? t.unknown} / {model.priceOut ?? t.unknown}</p>
+                  <p className="quiet">{t.license}: {model.license ?? t.unknown}</p>
+                  <p className="quiet">{t.weights}: {weights(model)}</p>
+                  <button className="btn" type="button" onClick={() => toggle(model.id)} aria-pressed={picked.includes(model.id)}>
+                    {t.compare}
+                  </button>
+                  {model.benchmarks.map((bench) => (
+                    <p key={bench.name}>
+                      {bench.name}: {bench.score} ({t.selfReported})
+                    </p>
+                  ))}
+                  <a href={model.url} target="_blank" rel="noreferrer">
+                    {t.source}
+                  </a>
+                </article>
+              ))}
             </div>
-            <h2>{model.name}</h2>
-            <p className="quiet">
-              {model.kind} · ctx {model.contextTokens ?? t.unknown} · {model.license ?? t.unknown}
-            </p>
-            <p>
-              in {model.priceIn ?? t.unknown} / out {model.priceOut ?? t.unknown}
-            </p>
-            <p className="quiet">{model.openWeights ? "open weights" : t.unknown}</p>
-            {model.benchmarks.map((b) => (
-              <p key={b.name}>
-                {b.name}: {b.score} ({t.selfReported})
-              </p>
-            ))}
-            <a href={model.url} target="_blank" rel="noreferrer">
-              {t.source}
-            </a>
-            <button className="btn" type="button" onClick={() => toggle(model.id)}>
-              {t.compare}
-            </button>
-          </article>
+          </div>
         ))}
       </div>
       {compared.length >= 2 ? (
-        <div className="compare">
-          {compared.map((model) => (
-            <article key={model.id} className="panel">
-              <h3>{model.name}</h3>
-              <p>{model.vendor}</p>
-              <p>context {model.contextTokens ?? t.unknown}</p>
-              <p>{model.license ?? t.unknown}</p>
-            </article>
-          ))}
+        <div className="panel compare-table">
+          <table>
+            <thead>
+              <tr>
+                <th>{t.models}</th>
+                {compared.map((model) => (
+                  <th key={model.id}>{model.name}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>{t.context}</th>
+                {compared.map((model) => (
+                  <td key={model.id}>{model.contextTokens ?? t.unknown}</td>
+                ))}
+              </tr>
+              <tr>
+                <th>{t.price}</th>
+                {compared.map((model) => (
+                  <td key={model.id}>{model.priceIn ?? t.unknown} / {model.priceOut ?? t.unknown}</td>
+                ))}
+              </tr>
+              <tr>
+                <th>{t.license}</th>
+                {compared.map((model) => (
+                  <td key={model.id}>{model.license ?? t.unknown}</td>
+                ))}
+              </tr>
+              <tr>
+                <th>{t.openWeights}</th>
+                {compared.map((model) => (
+                  <td key={model.id}>{weights(model)}</td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
         </div>
-      ) : null}
+      ) : (
+        <p className="quiet">{t.compare}: 2-4</p>
+      )}
     </section>
   );
 }

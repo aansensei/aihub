@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { HubItem } from "@/lib/types";
 import { useCopy, usePrefs } from "./Providers";
 
-export function ItemCard({ item, isNew }: { item: HubItem; isNew?: boolean }) {
+export function ItemCard({ item, isNew, reason }: { item: HubItem; isNew?: boolean; reason?: string }) {
   const t = useCopy();
   const { lang, saved, toggleSaved, toggleRead } = usePrefs();
   const summary = lang === "vi" ? item.summaryVi?.one || item.summaryAi?.one : item.summaryEn?.one || item.summaryAi?.one;
@@ -13,12 +13,17 @@ export function ItemCard({ item, isNew }: { item: HubItem; isNew?: boolean }) {
       <div className="meta">
         <span>{item.sourceName}</span>
         <span>{new Date(item.publishedAt).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-US")}</span>
-        {isNew ? <span className="lamp">new</span> : null}
+        {isNew ? <span className="lamp">{t.newItem}</span> : null}
         {item.hiringSignal ? <span>{t.hiring}</span> : null}
       </div>
       <h3>
         <Link href={`/item/${item.id}`}>{item.title}</Link>
       </h3>
+      {reason ? (
+        <p className="quiet">
+          {t.why}: {reason}
+        </p>
+      ) : null}
       <p className="readable">{summary || item.excerpt}</p>
       {!item.summaryAi ? <p className="quiet">{t.noAi}</p> : null}
       <div className="meta">

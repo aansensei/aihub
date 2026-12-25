@@ -65,6 +65,7 @@ export type RadarItem = {
   confidence: "high" | "medium" | "low";
   claimKind: RadarClaimKind;
   hiringSignal?: boolean;
+  publishedAt?: string;
 };
 
 export type RadarCluster = {

@@ -41,6 +41,11 @@ for (const view of views) {
       document.documentElement.dataset.sky = "night";
     });
     await shot(page, `${name}-${view.name}-night.png`);
+    if (name === "today") {
+      await page.locator(".constellation").scrollIntoViewIfNeeded();
+      await page.evaluate(() => window.scrollBy(0, -120));
+      await shot(page, `today-${view.name}-constellation.png`);
+    }
   }
   await context.close();
 }
