@@ -2,13 +2,66 @@
 
 Track AI papers, new models, emerging tech and the problems Big Tech is solving, so you don't fall out of the meta and get laid off from the tech industry.
 
-## What will be inside
+The UI defaults to Vietnamese, with an English toggle. Original titles and English technical terms stay as published.
 
-- **Problem Radar:** what major tech companies are struggling with and what they need.
-- **Models:** new releases with specs, pricing and licenses.
-- **Papers:** arXiv by topic, summarized in Vietnamese with an English toggle.
-- **New tech and trends:** repos, tools and topics on the rise.
+## What is inside
 
-## Status
+- **Today:** the largest finding, items new since the last visit, and five reads with reasons.
+- **Problem Radar:** company problems with quotes that must appear in the source.
+- **Models:** a draggable timeline and side-by-side compare for 2 to 4 models.
+- **Papers:** arXiv by topic, with three-layer summaries when an LLM key is set.
+- **New tech and trends:** repos, tools, and weekly topic counts from collected data only.
+- **Search:** full text, filters, and Ctrl+K.
+- **Sources:** last run, item counts, and errors.
 
-Work in progress. The full spec is in [PROMPT.md](PROMPT.md) and the agent rules are in [AGENTS.md](AGENTS.md), both written in Vietnamese.
+## Install and run
+
+```bash
+npm install
+git pull
+npm run dev
+```
+
+The local app reads `data/catalog.json` and builds a SQLite index. It does not scrape.
+
+## Collect data
+
+Live collection runs only in GitHub Actions.
+
+1. Open Actions and run **ingest**, or wait for the daily schedule.
+2. The workflow writes JSON into `data/` and commits it.
+3. `git pull`, then restart `npm run dev`.
+
+Do not run `npm run ingest` on a personal machine if you want to follow the project rule. The script exists so the workflow can call it.
+
+## LLM key
+
+Summaries use an OpenAI-compatible endpoint.
+
+1. Copy `.env.example` to `.env` only if you are testing the workflow locally in CI. Do not commit keys.
+2. In the GitHub repo, add Actions secrets: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`.
+3. Optional: `LLM_DAILY_TOKEN_CAP`.
+
+Without a key, the site still runs and shows source excerpts labeled as having no AI summary.
+
+## Add a source
+
+1. Confirm the feed or API with a real request.
+2. Add it to `src/ingest/sources.ts` or a fetch function under `src/ingest/`.
+3. Register it in `src/ingest/run.ts` so one failure cannot stop the run.
+4. Keep a tiny fixture in `tests/fixtures/` for the adapter.
+
+Prefer RSS or a public API. Store metadata, short excerpts, quotes, and links only.
+
+## Logo
+
+The header currently uses the AI HUB wordmark. Finished logo files belong in `public/brand/`.
+
+## Scripts
+
+- `npm run dev` local site
+- `npm run build` production build
+- `npm test` unit tests
+- `npm run lint` lint
+- `npm run typecheck` TypeScript
+- `npm run ingest` workflow collection entry

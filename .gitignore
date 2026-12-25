@@ -2,8 +2,14 @@ node_modules/
 .next/
 references/
 *.db
+.data/
 .env*
 !.env.example
+playwright-report/
+test-results/
+coverage/
+out/
+*.tsbuildinfo
 
 # Local only: chat log and design references stay off the public repo.
 docs/CHAT.md

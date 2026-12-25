@@ -1,0 +1,37 @@
+"use client";
+
+import Link from "next/link";
+import type { HubItem } from "@/lib/types";
+import { useCopy, usePrefs } from "./Providers";
+
+export function ItemCard({ item, isNew }: { item: HubItem; isNew?: boolean }) {
+  const t = useCopy();
+  const { lang, saved, toggleSaved, toggleRead } = usePrefs();
+  const summary = lang === "vi" ? item.summaryVi?.one || item.summaryAi?.one : item.summaryEn?.one || item.summaryAi?.one;
+  return (
+    <article className="panel card">
+      <div className="meta">
+        <span>{item.sourceName}</span>
+        <span>{new Date(item.publishedAt).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-US")}</span>
+        {isNew ? <span className="lamp">new</span> : null}
+        {item.hiringSignal ? <span>{t.hiring}</span> : null}
+      </div>
+      <h3>
+        <Link href={`/item/${item.id}`}>{item.title}</Link>
+      </h3>
+      <p className="readable">{summary || item.excerpt}</p>
+      {!item.summaryAi ? <p className="quiet">{t.noAi}</p> : null}
+      <div className="meta">
+        <a href={item.url} target="_blank" rel="noreferrer">
+          {t.source}
+        </a>
+        <button className="btn" type="button" onClick={() => toggleSaved(item.id)}>
+          {saved.includes(item.id) ? t.savedOn : t.save}
+        </button>
+        <button className="btn" type="button" onClick={() => toggleRead(item.id)}>
+          {t.read}
+        </button>
+      </div>
+    </article>
+  );
+}

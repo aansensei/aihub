@@ -1,0 +1,41 @@
+{
+  "name": "aihub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI HUB observatory for papers, models, new tech, and Big Tech problems.",
+  "scripts": {
+    "dev": "tsx scripts/index-db.ts && next dev",
+    "build": "tsx scripts/index-db.ts && next build",
+    "start": "next start",
+    "ingest": "tsx scripts/ingest.ts",
+    "index": "tsx scripts/index-db.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "art": "python scripts/make_art.py"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "drizzle-orm": "^0.45.4",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rss-parser": "^3.13.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

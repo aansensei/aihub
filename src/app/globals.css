@@ -1,0 +1,151 @@
+:root {
+  --page: #5dc5db;
+  --on-scene: #0b3440;
+  --panel: #fbfdfe;
+  --ink: #16323f;
+  --soft: #4a6675;
+  --line: #b9d3df;
+  --act: #0a6b85;
+  --act-hover: #0d7f9d;
+  --on-act: #ffffff;
+  --wash: #e3f4f8;
+  --lamp: #ffd27a;
+  --shadow: 0 2px 6px rgba(6, 67, 74, 0.14), 0 22px 50px -12px rgba(6, 67, 74, 0.34);
+  --title: "Playfair Display SC", "Times New Roman", serif;
+  --read: "Source Serif 4", Georgia, serif;
+  --ui: Inter, system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-sky="night"] {
+  --page: #083345;
+  --on-scene: #cfeff4;
+  --panel: #0c3a4a;
+  --ink: #e6f7fa;
+  --soft: #a3cbd5;
+  --line: #2b6476;
+  --act: #8fe6f1;
+  --act-hover: #b4f1f8;
+  --on-act: #06303c;
+  --wash: #124a5c;
+  --shadow: 0 2px 6px rgba(1, 16, 24, 0.3), 0 22px 50px -12px rgba(1, 16, 24, 0.7);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--page); color-scheme: light; }
+html[data-sky="night"] { color-scheme: dark; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  color: var(--on-scene);
+  font: 500 1.05rem/1.5 var(--ui);
+  cursor: url("/art/cursor-rest.png") 2 2, default;
+}
+a, button, [role="button"] { cursor: url("/art/cursor-link.png") 2 2, pointer; }
+h1, h2, h3 { margin: 0; font-family: var(--title); font-weight: 400; line-height: 1.14; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+p { margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+.scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.scene .sky, .scene .clouds, .scene .isle, .scene .obs, .scene .sun, .scene .moon, .scene .resident {
+  position: absolute; background-repeat: no-repeat; background-size: cover;
+}
+.scene .sky { inset: 0; }
+.scene .clouds { left: 0; right: 0; bottom: 0; height: 28vh; background-size: 1600px 220px; animation: drift 90s linear infinite; }
+.scene .isle { width: min(46vw, 520px); height: 28vh; left: 50%; bottom: 10vh; transform: translateX(-50%); background-size: contain; background-position: center bottom; animation: bob 9s ease-in-out infinite alternate; }
+.scene .obs { width: min(34vw, 360px); height: 34vh; left: 50%; bottom: 22vh; transform: translateX(-50%); background-size: contain; background-position: center bottom; }
+.scene .sun, .scene .moon { width: 84px; height: 84px; right: 12%; top: 56px; background-size: contain; }
+.scene .resident { width: 64px; height: 64px; left: 58%; bottom: 28vh; background-size: contain; animation: bob 7s ease-in-out infinite alternate; }
+.scene.paused * { animation-play-state: paused; }
+:root[data-sky="day"] .if-night, :root[data-sky="night"] .if-day { display: none; }
+:root[data-sky="day"] .sky.day { background-image: url("/art/sky-day.png"); }
+:root[data-sky="night"] .sky.night { background-image: url("/art/sky-night.png"); }
+:root[data-sky="day"] .clouds { background-image: url("/art/clouds-day.png"); }
+:root[data-sky="night"] .clouds { background-image: url("/art/clouds-night.png"); }
+:root[data-sky="day"] .isle { background-image: url("/art/isle-day.png"); }
+:root[data-sky="night"] .isle { background-image: url("/art/isle-night.png"); }
+:root[data-sky="day"] .obs { background-image: url("/art/observatory-day.png"); }
+:root[data-sky="night"] .obs { background-image: url("/art/observatory-night.png"); }
+:root[data-sky="day"] .sun { background-image: url("/art/sun.png"); }
+:root[data-sky="night"] .moon { background-image: url("/art/moon.png"); }
+:root[data-sky="day"] .resident { background-image: url("/art/resident-day.png"); }
+:root[data-sky="night"] .resident { background-image: url("/art/resident-night.png"); }
+
+@keyframes drift { from { background-position-x: 0; } to { background-position-x: -1600px; } }
+@keyframes bob { from { translate: 0 0; } to { translate: 0 10px; } }
+
+.top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) clamp(14px, 2.4vw, 28px) 10px;
+}
+.brand { display: flex; flex-direction: column; text-decoration: none; min-height: 44px; justify-content: center; }
+.brand strong { font-family: var(--title); font-size: 1.4rem; letter-spacing: 0.02em; }
+.brand span { color: var(--on-scene); opacity: 0.8; font-size: 0.85rem; }
+/* Logo image slot. AanSensei will drop the finished mark here. */
+.brand-mark { width: 36px; height: 36px; display: none; }
+.brand-mark[src]:not([src=""]) { display: block; }
+
+nav.pages { display: flex; flex-wrap: wrap; gap: 6px; }
+nav.pages a, .btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 0 14px; border: 0; border-radius: 11px;
+  background: transparent; color: inherit; text-decoration: none; font: 600 0.95rem/1 var(--ui);
+}
+nav.pages a[aria-current="page"] { background: color-mix(in srgb, currentColor 14%, transparent); }
+.btn.main { background: var(--act); color: var(--on-act); }
+.btn:active, nav.pages a:active { transform: translateY(1px) scale(0.98); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+main { position: relative; z-index: 2; width: min(100% - 28px, 1120px); margin: 0 auto; padding: 12px 0 80px; }
+.panel {
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 16px; padding: clamp(18px, 2.6vw, 30px); box-shadow: var(--shadow);
+}
+.quiet { color: var(--soft); }
+.readable { font: 400 1.09rem/1.72 var(--read); max-width: 68ch; }
+.lamp { color: #8a5a00; background: color-mix(in srgb, var(--lamp) 55%, white); padding: 2px 8px; border-radius: 999px; }
+:root[data-sky="night"] .lamp { color: #3a2a00; }
+
+.hero { display: grid; gap: 18px; margin-bottom: 22px; }
+.giant { font-size: clamp(3.4rem, 10vw, 7rem); line-height: 0.9; font-variant-numeric: tabular-nums; font-family: var(--title); }
+.grid { display: grid; gap: 14px; }
+.grid.cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { display: grid; gap: 8px; }
+.card h2, .card h3 { font-size: 1.35rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; color: var(--soft); }
+.field { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 11px; background: transparent; color: var(--ink); font: 500 1rem/1.4 var(--read); }
+.constellation { width: 100%; height: min(52vh, 420px); touch-action: none; background: transparent; }
+.timeline { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
+.timeline .card { min-width: 240px; scroll-snap-align: start; }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.palette {
+  position: fixed; inset: 12vh 0 auto; margin: auto; width: min(640px, calc(100% - 24px));
+  z-index: 20; background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 16px; padding: 16px; box-shadow: var(--shadow);
+}
+.trend-row { display: grid; grid-template-columns: 120px 1fr 48px; gap: 8px; align-items: center; }
+.bar { height: 10px; background: var(--wash); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--act); }
+
+.mobile-nav { display: none; }
+@media (max-width: 820px) {
+  nav.pages { display: none; }
+  .mobile-nav {
+    display: flex; position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 6;
+    gap: 4px; overflow-x: auto; padding: 8px;
+  }
+  .scene .obs { width: 46vw; bottom: 26vh; }
+  .scene .resident { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 14px; background: #b7e3ec; }
+  ::-webkit-scrollbar-thumb { background: #5b96aa; border: 2px solid #2f6078; }
+  :root[data-sky="night"]::-webkit-scrollbar { background: #0b3f52; }
+}

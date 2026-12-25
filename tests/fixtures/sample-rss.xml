@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<rss version="2.0">
+  <channel>
+    <title>Sample</title>
+    <item>
+      <title>Serving latency is the bottleneck</title>
+      <link>https://example.com/latency</link>
+      <description>We cut p99 latency after the cache failed under load.</description>
+      <pubDate>Wed, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
