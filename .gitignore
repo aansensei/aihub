@@ -1,0 +1,10 @@
+node_modules/
+.next/
+references/
+*.db
+.env*
+!.env.example
+
+# Local only: chat log and design references stay off the public repo.
+docs/CHAT.md
+docs/design/
