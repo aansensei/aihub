@@ -1,14 +1,14 @@
-# AI HUB, Đài Quan Sát
+# AI HUB: The Observatory
 
-Theo dõi paper, model, công nghệ mới và vấn đề Big Tech đang giải, để khỏi out meta rồi bị layoff khỏi ngành tech.
+Track AI papers, new models, emerging tech and the problems Big Tech is solving, so you don't fall out of the meta and get laid off from the tech industry.
 
-## Trong này sẽ có gì
+## What will be inside
 
-- **Radar Vấn Đề:** các công ty công nghệ lớn đang vướng gì và đang cần gì.
-- **Model:** model mới ra, thông số, giá, license.
-- **Paper:** arXiv theo chủ đề, tóm tắt tiếng Việt.
-- **Công nghệ mới và xu hướng:** repo, công cụ, chủ đề đang lên.
+- **Problem Radar:** what major tech companies are struggling with and what they need.
+- **Models:** new releases with specs, pricing and licenses.
+- **Papers:** arXiv by topic, summarized in Vietnamese with an English toggle.
+- **New tech and trends:** repos, tools and topics on the rise.
 
-## Trạng thái
+## Status
 
-Đang xây. Yêu cầu đầy đủ nằm ở [PROMPT.md](PROMPT.md), quy tắc cho agent ở [AGENTS.md](AGENTS.md).
+Work in progress. The full spec is in [PROMPT.md](PROMPT.md) and the agent rules are in [AGENTS.md](AGENTS.md), both written in Vietnamese.

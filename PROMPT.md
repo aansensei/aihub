@@ -175,7 +175,7 @@ Lặp: xây, chạy, test, chụp màn hình, phê bình, sửa. Không hỏi t�
 - [ ] Critic thiết kế chấm từng màn hình từ 9/10 trở lên theo checklist của cả hai file SKILL, sau ít nhất 3 vòng phê bình và sửa. Màn hình nào "có thể thuộc về bất kỳ web nào" thì làm lại.
 - [ ] Lighthouse: Accessibility từ 95, Performance từ 85.
 - [ ] Không có secret trong code, log hay git.
-- [ ] `README.md` tiếng Việt: cài, chạy, cấu hình key, thêm nguồn mới.
+- [ ] `README.md` viết hoàn toàn bằng tiếng Anh: cài, chạy, cấu hình key, thêm nguồn mới.
 
 Không được sửa hay tắt test để cho qua, không hạ tiêu chí mà không nói. Mục nào không đạt thì ghi thẳng là không đạt.
 

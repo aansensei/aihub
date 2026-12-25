@@ -10,6 +10,7 @@
 ## Quy tắc
 
 - Gọi người dùng là **AanSensei**, trả lời bằng tiếng Việt.
+- `README.md` và description của repo GitHub viết hoàn toàn bằng tiếng Anh.
 - Không điều khiển máy (chuột, bàn phím, màn hình), không bật cửa sổ, âm thanh hay thông báo. Chi tiết ở mục 0 của `PROMPT.md`.
 - Không hardcode, log hay commit secret.
 - Được commit và push lên `origin` (repo `aansensei/aihub`, đang public), không force push. Mỗi commit chỉ có một author và committer là An Nguyen theo git config của repo. Không thêm dòng `Co-Authored-By` hay chữ ký của bất kỳ AI hay công cụ nào.
