@@ -13,7 +13,7 @@ export function ItemCard({ item, isNew, reason }: { item: HubItem; isNew?: boole
     <article className="panel card">
       <div className="meta">
         <span>{item.sourceName}</span>
-        <span>{new Date(item.publishedAt).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-US")}</span>
+        <span>{new Date(item.publishedAt).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-US", { timeZone: "UTC" })}</span>
         {isNew ? <span className="lamp">{t.newItem}</span> : null}
         {item.hiringSignal ? <span>{t.hiring}</span> : null}
       </div>
