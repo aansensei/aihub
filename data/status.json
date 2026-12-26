@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-26T02:14:02.525Z",
+  "generatedAt": "2026-12-26T12:46:35.508Z",
   "sources": [
     {
       "id": "arxiv-cs.AI",
       "name": "arXiv cs.AI",
       "kind": "paper",
       "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI",
-      "lastRunAt": "2026-12-26T02:13:26.085Z",
+      "lastRunAt": "2026-12-26T12:46:00.106Z",
       "ok": true,
       "itemCount": 80
     },
@@ -15,7 +15,7 @@
       "name": "arXiv cs.LG",
       "kind": "paper",
       "url": "https://export.arxiv.org/api/query?search_query=cat:cs.LG",
-      "lastRunAt": "2026-12-26T02:13:29.563Z",
+      "lastRunAt": "2026-12-26T12:46:03.827Z",
       "ok": true,
       "itemCount": 80
     },
@@ -24,7 +24,7 @@
       "name": "arXiv cs.CL",
       "kind": "paper",
       "url": "https://export.arxiv.org/api/query?search_query=cat:cs.CL",
-      "lastRunAt": "2026-12-26T02:13:33.113Z",
+      "lastRunAt": "2026-12-26T12:46:07.321Z",
       "ok": true,
       "itemCount": 80
     },
@@ -33,7 +33,7 @@
       "name": "arXiv cs.CV",
       "kind": "paper",
       "url": "https://export.arxiv.org/api/query?search_query=cat:cs.CV",
-      "lastRunAt": "2026-12-26T02:13:36.384Z",
+      "lastRunAt": "2026-12-26T12:46:10.737Z",
       "ok": true,
       "itemCount": 80
     },
@@ -42,7 +42,7 @@
       "name": "arXiv cs.RO",
       "kind": "paper",
       "url": "https://export.arxiv.org/api/query?search_query=cat:cs.RO",
-      "lastRunAt": "2026-12-26T02:13:39.845Z",
+      "lastRunAt": "2026-12-26T12:46:14.175Z",
       "ok": true,
       "itemCount": 80
     },
@@ -51,7 +51,7 @@
       "name": "arXiv cs.SE",
       "kind": "paper",
       "url": "https://export.arxiv.org/api/query?search_query=cat:cs.SE",
-      "lastRunAt": "2026-12-26T02:13:43.125Z",
+      "lastRunAt": "2026-12-26T12:46:17.472Z",
       "ok": true,
       "itemCount": 80
     },
@@ -60,7 +60,7 @@
       "name": "arXiv cs.DC",
       "kind": "paper",
       "url": "https://export.arxiv.org/api/query?search_query=cat:cs.DC",
-      "lastRunAt": "2026-12-26T02:13:46.612Z",
+      "lastRunAt": "2026-12-26T12:46:20.744Z",
       "ok": true,
       "itemCount": 80
     },
@@ -69,7 +69,7 @@
       "name": "arXiv stat.ML",
       "kind": "paper",
       "url": "https://export.arxiv.org/api/query?search_query=cat:stat.ML",
-      "lastRunAt": "2026-12-26T02:13:49.890Z",
+      "lastRunAt": "2026-12-26T12:46:24.231Z",
       "ok": true,
       "itemCount": 80
     },
@@ -78,7 +78,7 @@
       "name": "Hugging Face Daily Papers",
       "kind": "paper",
       "url": "https://huggingface.co/api/daily_papers",
-      "lastRunAt": "2026-12-26T02:13:53.571Z",
+      "lastRunAt": "2026-12-26T12:46:27.523Z",
       "ok": true,
       "itemCount": 50
     },
@@ -87,7 +87,7 @@
       "name": "OpenAI",
       "kind": "blog",
       "url": "https://openai.com/news/rss.xml",
-      "lastRunAt": "2026-12-26T02:13:53.722Z",
+      "lastRunAt": "2026-12-26T12:46:27.762Z",
       "ok": true,
       "itemCount": 1492
     },
@@ -96,7 +96,7 @@
       "name": "Anthropic",
       "kind": "blog",
       "url": "https://www.anthropic.com/api/feed/q4",
-      "lastRunAt": "2026-12-26T02:13:53.865Z",
+      "lastRunAt": "2026-12-26T12:46:27.920Z",
       "ok": true,
       "itemCount": 8
     },
@@ -105,7 +105,7 @@
       "name": "Google DeepMind",
       "kind": "blog",
       "url": "https://deepmind.google/blog/rss.xml",
-      "lastRunAt": "2026-12-26T02:13:54.049Z",
+      "lastRunAt": "2026-12-26T12:46:28.061Z",
       "ok": true,
       "itemCount": 100
     },
@@ -114,7 +114,7 @@
       "name": "Google Research",
       "kind": "blog",
       "url": "https://research.google/blog/rss/",
-      "lastRunAt": "2026-12-26T02:13:54.647Z",
+      "lastRunAt": "2026-12-26T12:46:28.372Z",
       "ok": true,
       "itemCount": 100
     },
@@ -123,7 +123,7 @@
       "name": "Google AI Blog",
       "kind": "blog",
       "url": "https://blog.google/technology/ai/rss/",
-      "lastRunAt": "2026-12-26T02:13:54.998Z",
+      "lastRunAt": "2026-12-26T12:46:29.092Z",
       "ok": true,
       "itemCount": 20
     },
@@ -132,7 +132,7 @@
       "name": "Meta Engineering",
       "kind": "blog",
       "url": "https://engineering.fb.com/feed/",
-      "lastRunAt": "2026-12-26T02:13:55.291Z",
+      "lastRunAt": "2026-12-26T12:46:29.348Z",
       "ok": true,
       "itemCount": 9
     },
@@ -141,7 +141,7 @@
       "name": "Meta AI",
       "kind": "blog",
       "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_meta_ai.xml",
-      "lastRunAt": "2026-12-26T02:13:55.401Z",
+      "lastRunAt": "2026-12-26T12:46:29.551Z",
       "ok": true,
       "itemCount": 88
     },
@@ -150,7 +150,7 @@
       "name": "Microsoft Research",
       "kind": "blog",
       "url": "https://www.microsoft.com/en-us/research/feed/",
-      "lastRunAt": "2026-12-26T02:13:55.452Z",
+      "lastRunAt": "2026-12-26T12:46:29.596Z",
       "ok": true,
       "itemCount": 10
     },
@@ -159,7 +159,7 @@
       "name": "NVIDIA",
       "kind": "blog",
       "url": "https://developer.nvidia.com/blog/feed",
-      "lastRunAt": "2026-12-26T02:13:55.916Z",
+      "lastRunAt": "2026-12-26T12:46:29.959Z",
       "ok": true,
       "itemCount": 100
     },
@@ -168,7 +168,7 @@
       "name": "Apple ML",
       "kind": "blog",
       "url": "https://machinelearning.apple.com/rss.xml",
-      "lastRunAt": "2026-12-26T02:13:56.147Z",
+      "lastRunAt": "2026-12-26T12:46:30.214Z",
       "ok": true,
       "itemCount": 10
     },
@@ -177,7 +177,7 @@
       "name": "Amazon Science",
       "kind": "blog",
       "url": "https://www.amazon.science/index.rss",
-      "lastRunAt": "2026-12-26T02:13:56.351Z",
+      "lastRunAt": "2026-12-26T12:46:30.270Z",
       "ok": true,
       "itemCount": 25
     },
@@ -186,7 +186,7 @@
       "name": "Hugging Face",
       "kind": "blog",
       "url": "https://huggingface.co/blog/feed.xml",
-      "lastRunAt": "2026-12-26T02:13:56.745Z",
+      "lastRunAt": "2026-12-26T12:46:30.386Z",
       "ok": true,
       "itemCount": 100
     },
@@ -195,7 +195,7 @@
       "name": "Qwen",
       "kind": "blog",
       "url": "https://qwenlm.github.io/blog/index.xml",
-      "lastRunAt": "2026-12-26T02:13:56.793Z",
+      "lastRunAt": "2026-12-26T12:46:30.477Z",
       "ok": true,
       "itemCount": 44
     },
@@ -204,7 +204,7 @@
       "name": "Mistral",
       "kind": "blog",
       "url": "https://mistral.ai/news/rss",
-      "lastRunAt": "2026-12-26T02:13:56.897Z",
+      "lastRunAt": "2026-12-26T12:46:30.530Z",
       "ok": true,
       "itemCount": 101
     },
@@ -213,7 +213,7 @@
       "name": "Cohere",
       "kind": "blog",
       "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cohere.xml",
-      "lastRunAt": "2026-12-26T02:13:57.060Z",
+      "lastRunAt": "2026-12-26T12:46:30.742Z",
       "ok": true,
       "itemCount": 439
     },
@@ -222,7 +222,7 @@
       "name": "xAI",
       "kind": "blog",
       "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_xainews.xml",
-      "lastRunAt": "2026-12-26T02:13:57.139Z",
+      "lastRunAt": "2026-12-26T12:46:30.776Z",
       "ok": true,
       "itemCount": 85
     },
@@ -231,7 +231,7 @@
       "name": "Netflix Tech",
       "kind": "blog",
       "url": "https://netflixtechblog.com/feed",
-      "lastRunAt": "2026-12-26T02:13:57.192Z",
+      "lastRunAt": "2026-12-26T12:46:30.786Z",
       "ok": true,
       "itemCount": 10
     },
@@ -240,7 +240,7 @@
       "name": "Airbnb Engineering",
       "kind": "blog",
       "url": "https://medium.com/feed/airbnb-engineering",
-      "lastRunAt": "2026-12-26T02:13:57.805Z",
+      "lastRunAt": "2026-12-26T12:46:31.081Z",
       "ok": true,
       "itemCount": 10
     },
@@ -249,7 +249,7 @@
       "name": "Pinterest Engineering",
       "kind": "blog",
       "url": "https://medium.com/feed/pinterest-engineering",
-      "lastRunAt": "2026-12-26T02:13:58.258Z",
+      "lastRunAt": "2026-12-26T12:46:31.501Z",
       "ok": true,
       "itemCount": 10
     },
@@ -258,7 +258,7 @@
       "name": "Stripe",
       "kind": "blog",
       "url": "https://stripe.com/blog/feed.rss",
-      "lastRunAt": "2026-12-26T02:13:58.586Z",
+      "lastRunAt": "2026-12-26T12:46:31.881Z",
       "ok": true,
       "itemCount": 10
     },
@@ -267,7 +267,7 @@
       "name": "Cloudflare",
       "kind": "blog",
       "url": "https://blog.cloudflare.com/rss/",
-      "lastRunAt": "2026-12-26T02:13:58.731Z",
+      "lastRunAt": "2026-12-26T12:46:31.971Z",
       "ok": true,
       "itemCount": 20
     },
@@ -276,7 +276,7 @@
       "name": "GitHub Blog",
       "kind": "blog",
       "url": "https://github.blog/feed/",
-      "lastRunAt": "2026-12-26T02:13:58.811Z",
+      "lastRunAt": "2026-12-26T12:46:32.097Z",
       "ok": true,
       "itemCount": 10
     },
@@ -285,7 +285,7 @@
       "name": "Spotify Engineering",
       "kind": "blog",
       "url": "https://engineering.atspotify.com/feed/",
-      "lastRunAt": "2026-12-26T02:13:59.015Z",
+      "lastRunAt": "2026-12-26T12:46:32.216Z",
       "ok": true,
       "itemCount": 5
     },
@@ -294,7 +294,7 @@
       "name": "Databricks",
       "kind": "blog",
       "url": "https://www.databricks.com/feed",
-      "lastRunAt": "2026-12-26T02:13:59.540Z",
+      "lastRunAt": "2026-12-26T12:46:32.730Z",
       "ok": true,
       "itemCount": 10
     },
@@ -303,7 +303,7 @@
       "name": "Dropbox Tech",
       "kind": "blog",
       "url": "https://dropbox.tech/feed",
-      "lastRunAt": "2026-12-26T02:13:59.825Z",
+      "lastRunAt": "2026-12-26T12:46:32.827Z",
       "ok": true,
       "itemCount": 10
     },
@@ -312,16 +312,16 @@
       "name": "OpenRouter",
       "kind": "model",
       "url": "https://openrouter.ai/api/v1/models",
-      "lastRunAt": "2026-12-26T02:14:00.338Z",
+      "lastRunAt": "2026-12-26T12:46:33.271Z",
       "ok": true,
-      "itemCount": 130
+      "itemCount": 131
     },
     {
       "id": "hf-models",
       "name": "Hugging Face Models",
       "kind": "model",
       "url": "https://huggingface.co/api/models?sort=createdAt",
-      "lastRunAt": "2026-12-26T02:14:00.418Z",
+      "lastRunAt": "2026-12-26T12:46:33.337Z",
       "ok": true,
       "itemCount": 80
     },
@@ -330,16 +330,16 @@
       "name": "models.dev",
       "kind": "model",
       "url": "https://models.dev/api.json",
-      "lastRunAt": "2026-12-26T02:14:00.465Z",
+      "lastRunAt": "2026-12-26T12:46:33.429Z",
       "ok": true,
-      "itemCount": 2428
+      "itemCount": 2435
     },
     {
       "id": "deepseek-gh",
       "name": "DeepSeek GitHub",
       "kind": "model",
       "url": "https://github.com/deepseek-ai/DeepSeek-V3/releases",
-      "lastRunAt": "2026-12-26T02:14:00.816Z",
+      "lastRunAt": "2026-12-26T12:46:33.705Z",
       "ok": true,
       "itemCount": 1
     },
@@ -348,7 +348,7 @@
       "name": "Qwen GitHub",
       "kind": "model",
       "url": "https://github.com/QwenLM/Qwen3/releases",
-      "lastRunAt": "2026-12-26T02:14:01.025Z",
+      "lastRunAt": "2026-12-26T12:46:33.851Z",
       "ok": true,
       "itemCount": 0
     },
@@ -357,7 +357,7 @@
       "name": "Moonshot GitHub",
       "kind": "model",
       "url": "https://github.com/moonshotai/Kimi-K2/releases",
-      "lastRunAt": "2026-12-26T02:14:01.200Z",
+      "lastRunAt": "2026-12-26T12:46:33.964Z",
       "ok": true,
       "itemCount": 0
     },
@@ -366,16 +366,16 @@
       "name": "Hacker News",
       "kind": "tech",
       "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=LLM",
-      "lastRunAt": "2026-12-26T02:14:01.306Z",
+      "lastRunAt": "2026-12-26T12:46:34.066Z",
       "ok": true,
-      "itemCount": 20
+      "itemCount": 22
     },
     {
       "id": "github-search",
       "name": "GitHub Search",
       "kind": "tech",
       "url": "https://api.github.com/search/repositories",
-      "lastRunAt": "2026-12-26T02:14:01.649Z",
+      "lastRunAt": "2026-12-26T12:46:34.456Z",
       "ok": true,
       "itemCount": 0
     },
@@ -384,7 +384,7 @@
       "name": "OpenAI jobs",
       "kind": "job",
       "url": "https://api.ashbyhq.com/posting-api/job-board/openai",
-      "lastRunAt": "2026-12-26T02:14:01.913Z",
+      "lastRunAt": "2026-12-26T12:46:34.714Z",
       "ok": true,
       "itemCount": 25
     },
@@ -393,7 +393,7 @@
       "name": "Cohere jobs",
       "kind": "job",
       "url": "https://api.ashbyhq.com/posting-api/job-board/cohere",
-      "lastRunAt": "2026-12-26T02:14:02.219Z",
+      "lastRunAt": "2026-12-26T12:46:35.178Z",
       "ok": true,
       "itemCount": 25
     },
@@ -402,7 +402,7 @@
       "name": "Anthropic jobs",
       "kind": "job",
       "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs",
-      "lastRunAt": "2026-12-26T02:14:02.266Z",
+      "lastRunAt": "2026-12-26T12:46:35.235Z",
       "ok": true,
       "itemCount": 25
     },
@@ -411,7 +411,7 @@
       "name": "Uber Engineering",
       "kind": "skipped",
       "url": "https://www.uber.com/blog/engineering/rss/",
-      "lastRunAt": "2026-12-26T02:14:02.435Z",
+      "lastRunAt": "2026-12-26T12:46:35.350Z",
       "ok": false,
       "itemCount": 0,
       "error": "HTTP 406 for automated clients"
@@ -421,7 +421,7 @@
       "name": "LinkedIn Engineering",
       "kind": "skipped",
       "url": "https://www.linkedin.com/blog/engineering/feed",
-      "lastRunAt": "2026-12-26T02:14:02.435Z",
+      "lastRunAt": "2026-12-26T12:46:35.350Z",
       "ok": false,
       "itemCount": 0,
       "error": "Returns HTML, not a feed"
@@ -431,7 +431,7 @@
       "name": "DeepSeek site",
       "kind": "skipped",
       "url": "https://api-docs.deepseek.com/",
-      "lastRunAt": "2026-12-26T02:14:02.435Z",
+      "lastRunAt": "2026-12-26T12:46:35.350Z",
       "ok": false,
       "itemCount": 0,
       "error": "No public RSS; GitHub releases used instead"
@@ -441,19 +441,19 @@
       "name": "Moonshot blog",
       "kind": "skipped",
       "url": "https://www.kimi.com/blog/",
-      "lastRunAt": "2026-12-26T02:14:02.435Z",
+      "lastRunAt": "2026-12-26T12:46:35.350Z",
       "ok": false,
       "itemCount": 0,
       "error": "No public RSS; GitHub releases used instead"
     }
   ],
   "meta": {
-    "generatedAt": "2026-12-26T02:14:02.525Z",
+    "generatedAt": "2026-12-26T12:46:35.508Z",
     "llmUsed": false,
     "tokensUsed": 0,
     "tokenCap": 200000,
     "paperCount14d": 597,
-    "modelCount90d": 2638,
+    "modelCount90d": 2646,
     "radarCount": 93,
     "sourceOk": 45,
     "sourceFail": 4
