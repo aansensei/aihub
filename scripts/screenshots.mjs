@@ -85,5 +85,24 @@ for (const view of [
   await reduced.close();
 }
 
+for (const height of [900, 1200]) {
+  const context = await browser.newContext({ viewport: { width: 1440, height } });
+  const page = await context.newPage();
+  for (const [name, path] of [["search", "/search"], ["trends", "/trends"], ["saved", "/saved"]]) {
+    await page.goto(base + path, { waitUntil: "networkidle" });
+    await page.evaluate(() => {
+      document.documentElement.dataset.sky = "day";
+    });
+    await page.waitForTimeout(180);
+    await shot(page, `${name}-desktop-h${height}-day.png`);
+    await page.evaluate(() => {
+      document.documentElement.dataset.sky = "night";
+    });
+    await page.waitForTimeout(180);
+    await shot(page, `${name}-desktop-h${height}-night.png`);
+  }
+  await context.close();
+}
+
 await browser.close();
 console.log("screenshots written");

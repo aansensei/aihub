@@ -3,11 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { filterCatalog, itemHref, readBrowserCatalog } from "@/lib/browser-catalog";
+import { formatUtcDate } from "@/lib/dates";
 import type { HubItem } from "@/lib/types";
-import { useCopy } from "./Providers";
+import { useCopy, usePrefs } from "./Providers";
 
 export function SearchClient() {
   const t = useCopy();
+  const { lang } = usePrefs();
   const [q, setQ] = useState("");
   const [kind, setKind] = useState("");
   const [company, setCompany] = useState("");
@@ -47,7 +49,7 @@ export function SearchClient() {
       </form>
       {status !== "idle" ? <p className="panel" role="status">{status === "loading" ? t.loading : status === "error" ? t.loadError : hits.length ? hits.length + " " + t.items : t.noResults}</p> : null}
       {hits.map((hit) => <article key={hit.id} className="panel card">
-        <p className="meta">{hit.kind} · {hit.sourceName} · {hit.publishedAt.slice(0, 10)}</p>
+        <p className="meta">{hit.kind} · {hit.sourceName} · {formatUtcDate(hit.publishedAt, lang)}</p>
         <h3><Link href={itemHref(hit.id)}>{hit.title}</Link></h3>
         <p className="readable">{hit.excerpt}</p>
       </article>)}

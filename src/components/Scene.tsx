@@ -16,9 +16,9 @@ export function Scene() {
       <i className="sky night if-night" />
       <i className="sun if-day" />
       <i className="moon if-night" />
+      <i className="isle" />
       <i className="obs" />
       <i className="resident" />
-      <i className="isle" />
       <i className="clouds" />
     </div>
   );

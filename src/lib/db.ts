@@ -128,6 +128,12 @@ export function getItem(id: string): HubItem | null {
   return row ? (JSON.parse(row.payload) as HubItem) : null;
 }
 
+export function getItemByUrl(url: string): HubItem | null {
+  const instance = ensureIndex();
+  const row = instance.prepare("SELECT payload FROM items WHERE url = ? LIMIT 1").get(url) as { payload: string } | undefined;
+  return row ? (JSON.parse(row.payload) as HubItem) : null;
+}
+
 export function searchItems(q: string, filters: { kind?: string; company?: string; topic?: string; from?: string }): HubItem[] {
   const instance = ensureIndex();
   const match = q.trim() ? q.trim().replace(/["']/g, " ").replace(/[^\p{L}\p{N}\s]/gu, " ") : "";

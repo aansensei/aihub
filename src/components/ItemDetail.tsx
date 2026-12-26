@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { formatUtcDate } from "@/lib/dates";
 import type { HubItem } from "@/lib/types";
 import { useCopy, usePrefs } from "./Providers";
 
@@ -11,7 +12,7 @@ export function ItemDetail({ item }: { item: HubItem }) {
   const fields = summary ? [[t.whyPain, summary.problem], [t.tried, summary.method], [t.result, summary.result], [t.missing, summary.limits]].filter(([, value]) => value) : [];
   return (
     <article className="panel grid">
-      <p className="meta">{item.sourceName} · {item.publishedAt.slice(0, 10)}</p>
+      <p className="meta">{item.sourceName} · {formatUtcDate(item.publishedAt, lang)}</p>
       <h1>{item.title}</h1>
       {summary ? <>
         <p className="readable">{summary.one}</p>
@@ -25,8 +26,8 @@ export function ItemDetail({ item }: { item: HubItem }) {
       </div>
       <div className="meta">
         {[...new Set([item.company, ...item.topics].filter((key): key is string => Boolean(key)))].map((key) => <button key={key} className="btn" type="button" aria-pressed={follows.includes(key)} onClick={() => toggleFollow(key)}>{t.follow} {key}</button>)}
+        <Link className="btn" href="/search">{t.search}</Link>
       </div>
-      <Link className="btn" href="/search">{t.search}</Link>
     </article>
   );
 }

@@ -1,4 +1,4 @@
-import { catalogExists, getMeta, listItems, listRadar, topicCounts } from "@/lib/db";
+import { catalogExists, getItem, getMeta, listItems, listRadar, topicCounts } from "@/lib/db";
 import { HomeClient } from "@/components/HomeClient";
 
 export const dynamic = "force-static";
@@ -13,6 +13,7 @@ export default function TodayPage() {
   const finding = recent[0];
   const worth = recent.slice(0, 5);
   const radarFinding = listRadar().find((card) => !card.hiringSignal);
+  const findingTitle = radarFinding ? getItem(radarFinding.itemId)?.title : undefined;
   const meta = getMeta();
-  return <HomeClient items={worth} recent={recent} finding={finding} radarFinding={radarFinding} topics={topicCounts()} meta={meta} />;
+  return <HomeClient items={worth} recent={recent} finding={finding} radarFinding={radarFinding} findingTitle={findingTitle} topics={topicCounts()} meta={meta} />;
 }

@@ -21,11 +21,25 @@ const LINKS = [
   ["/digest", "digest"],
 ] as const;
 
+const MOBILE_MAIN = [
+  ["/", "today"],
+  ["/radar", "radar"],
+  ["/papers", "papers"],
+  ["/search", "search"],
+] as const;
+
+const MOBILE_MORE = LINKS.filter(([href]) => !MOBILE_MAIN.some(([main]) => main === href));
+
+function current(path: string, href: string) {
+  return path.replace(/\/$/, "") === href.replace(/\/$/, "") ? "page" : undefined;
+}
+
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const t = useCopy();
   const { lang, setLang } = usePrefs();
   const [open, setOpen] = useState(false);
+  const [more, setMore] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -33,7 +47,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
         e.preventDefault();
         setOpen(true);
       }
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        setMore(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -62,7 +79,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </Link>
         <nav className="pages" aria-label="Primary">
           {LINKS.map(([href, key]) => (
-            <Link key={href} href={href} aria-current={path.replace(/\/$/, "") === href.replace(/\/$/, "") ? "page" : undefined}>
+            <Link key={href} href={href} aria-current={current(path, href)}>
               {t[key]}
             </Link>
           ))}
@@ -80,12 +97,24 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main id="main-content">{children}</main>
+      {more ? (
+        <nav className="more-sheet panel" aria-label={t.moreNav}>
+          {MOBILE_MORE.map(([href, key]) => (
+            <Link key={href} className="btn" href={href} aria-current={current(path, href)} onClick={() => setMore(false)}>
+              {t[key]}
+            </Link>
+          ))}
+        </nav>
+      ) : null}
       <nav className="mobile-nav panel" aria-label="Mobile">
-        {LINKS.map(([href, key]) => (
-          <Link key={href} className="btn" href={href} aria-label={t[key]} aria-current={path.replace(/\/$/, "") === href.replace(/\/$/, "") ? "page" : undefined}>
-            {key === "digest" ? (lang === "vi" ? "Bản tin" : "Digest") : t[key]}
+        {MOBILE_MAIN.map(([href, key]) => (
+          <Link key={href} className="btn" href={href} aria-label={t[key]} aria-current={current(path, href)}>
+            {t[key]}
           </Link>
         ))}
+        <button className="btn" type="button" aria-expanded={more} onClick={() => setMore((value) => !value)}>
+          {t.moreNav}
+        </button>
       </nav>
       {open ? <CommandPalette onClose={() => setOpen(false)} /> : null}
     </>

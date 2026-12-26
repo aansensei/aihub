@@ -1,8 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { formatUtcDate } from "@/lib/dates";
+import { sameText } from "@/lib/digest";
 import type { RadarCluster, RadarItem } from "@/lib/types";
-import { useCopy } from "./Providers";
+import { useCopy, usePrefs } from "./Providers";
+
+export type RadarCardView = RadarItem & { title: string };
 
 function confidenceLabel(card: RadarItem, t: ReturnType<typeof useCopy>) {
   return card.confidence === "high" ? t.confidenceHigh : card.confidence === "low" ? t.confidenceLow : t.confidenceMedium;
@@ -38,21 +42,30 @@ function RadarFields({ card }: { card: RadarItem }) {
   </div>;
 }
 
-function Evidence({ card, showQuote = true }: { card: RadarItem; showQuote?: boolean }) {
+function Evidence({ card }: { card: RadarCardView }) {
   const t = useCopy();
+  const { lang } = usePrefs();
   return <>
     <p className="quiet">{t.quote} · {card.sourceId}</p>
-    {showQuote ? <blockquote className="readable">{card.quote}</blockquote> : null}
+    <blockquote className="readable">{card.quote}</blockquote>
+    {card.whyPain && card.whyPain !== "unknown" && !sameText(card.whyPain, card.quote) ? <p className="readable">{card.whyPain}</p> : null}
+    {card.publishedAt ? <p className="quiet">{formatUtcDate(card.publishedAt, lang)}</p> : <p className="quiet">{t.unknown}</p>}
     <a className="btn" href={card.url} target="_blank" rel="noreferrer">{t.source} ↗</a>
   </>;
 }
 
 function CaseMeta({ card }: { card: RadarItem }) {
   const t = useCopy();
-  return <><p className="radar-company">{card.company}</p><div className="meta"><span>{card.claimKind === "company" ? t.companySaid : t.inferred}</span>{card.claimKind === "company" ? <span>{t.noAi}</span> : null}<span>{confidenceLabel(card, t)}</span>{card.publishedAt ? <span>{card.publishedAt.slice(0, 10)}</span> : null}</div></>;
+  const { lang } = usePrefs();
+  return <><p className="radar-company">{card.company}</p><div className="meta"><span>{card.claimKind === "company" ? t.companySaid : t.inferred}</span>{card.claimKind === "company" ? <span>{t.noAi}</span> : null}<span>{confidenceLabel(card, t)}</span>{card.publishedAt ? <span>{formatUtcDate(card.publishedAt, lang)}</span> : null}</div></>;
 }
 
-export function RadarClient({ cards, clusters }: { cards: RadarItem[]; clusters: RadarCluster[] }) {
+function ProblemLine({ card }: { card: RadarCardView }) {
+  if (sameText(card.problem, card.title) || sameText(card.problem, card.quote)) return null;
+  return <p className="readable">{card.problem}</p>;
+}
+
+export function RadarClient({ cards, clusters }: { cards: RadarCardView[]; clusters: RadarCluster[] }) {
   const t = useCopy();
   const [topic, setTopic] = useState("");
   const [clusterId, setCluster] = useState("");
@@ -77,20 +90,21 @@ export function RadarClient({ cards, clusters }: { cards: RadarItem[]; clusters:
         {shown.length !== blogCards.length ? <p aria-live="polite">{shown.length} {t.items}</p> : null}
       </div>
       {!featured ? <p className="panel">{t.radarEmpty}</p> : <article className="panel radar-feature">
-        <div className="radar-main"><CaseMeta card={featured}/>{featured.problem === featured.quote ? <blockquote className="radar-problem-quote"><h2>{featured.problem}</h2></blockquote> : <h2>{featured.problem}</h2>}<RadarFields card={featured}/></div>
-        <aside className="radar-evidence"><Evidence card={featured} showQuote={featured.problem !== featured.quote}/></aside>
+        <div className="radar-main"><CaseMeta card={featured}/><h2>{featured.title}</h2><ProblemLine card={featured}/><RadarFields card={featured}/></div>
+        <aside className="radar-evidence"><Evidence card={featured}/></aside>
       </article>}
       <div className="grid cards">
         {shown.slice(1, count).map((card) => <article key={card.id} className="panel radar-case">
-          <CaseMeta card={card}/><h2>{card.problem}</h2>
-          {card.quote !== card.problem ? <blockquote>{card.quote}</blockquote> : null}
+          <CaseMeta card={card}/><h2>{card.title}</h2>
+          <ProblemLine card={card}/>
+          {sameText(card.quote, card.problem) || sameText(card.quote, card.title) ? null : <blockquote>{card.quote}</blockquote>}
           <details><summary>{t.evidenceDetails}</summary><RadarFields card={card}/></details>
-          <a href={card.url} target="_blank" rel="noreferrer">{t.source} ↗</a>
+          <a className="btn" href={card.url} target="_blank" rel="noreferrer">{t.source} ↗</a>
         </article>)}
       </div>
       {shown.length > count ? <button className="btn main" type="button" onClick={() => setCount((value) => value + 12)}>{t.more}</button> : null}
       {hiringCards.length ? <section className="grid"><h2>{t.hiring}</h2><p className="panel">{t.hiringLead}</p><div className="grid cards">
-        {hiringCards.slice(0,12).map((card) => <article className="panel radar-case" key={card.id}><CaseMeta card={card}/><h2>{card.problem}</h2><Evidence card={card}/></article>)}
+        {hiringCards.slice(0,12).map((card) => <article className="panel radar-case" key={card.id}><CaseMeta card={card}/><h2>{card.title}</h2><ProblemLine card={card}/><Evidence card={card}/></article>)}
       </div></section> : null}
     </section>
   );

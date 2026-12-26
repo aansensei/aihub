@@ -2,6 +2,24 @@ import { expect, test } from "@playwright/test";
 
 const pages = ["/", "/radar", "/models", "/papers", "/tech", "/trends", "/search", "/sources", "/saved", "/digest"];
 
+for (const timezoneId of ["UTC", "America/New_York", "Asia/Ho_Chi_Minh"]) {
+  test(`main screens stay quiet in ${timezoneId}`, async ({ browser }) => {
+    const context = await browser.newContext({ timezoneId });
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+    page.on("console", (msg) => {
+      if (msg.type() === "error") errors.push(msg.text());
+    });
+    for (const path of pages) {
+      await page.goto(path);
+      await expect(page.locator("main")).toBeVisible();
+    }
+    expect(errors, errors.join("\n")).toEqual([]);
+    await context.close();
+  });
+}
+
 test("main screens render without console errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (err) => errors.push(err.message));

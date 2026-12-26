@@ -1,7 +1,8 @@
 "use client";
 
+import { formatUtcDateTime } from "@/lib/dates";
 import type { SourceStatus } from "@/lib/types";
-import { useCopy } from "./Providers";
+import { useCopy, usePrefs } from "./Providers";
 
 export function SourcesClient({
   sources,
@@ -15,12 +16,13 @@ export function SourcesClient({
   tokenCap?: number;
 }) {
   const t = useCopy();
+  const { lang } = usePrefs();
   return (
     <section className="grid">
       <h1>{t.sources}</h1>
       <p className="quiet">{t.sourcesLead}</p>
       <p className="quiet">
-        {t.lastCatalog} {generatedAt ?? t.unknown} · {t.tokens} {tokensUsed ?? 0}/{tokenCap ?? 0}
+        {t.lastCatalog} {generatedAt ? formatUtcDateTime(generatedAt, lang) : t.unknown} · {t.tokens} {tokensUsed ?? 0}/{tokenCap ?? 0}
       </p>
       <div className="panel source-table">
         <table>
@@ -42,7 +44,7 @@ export function SourcesClient({
                 </td>
                 <td data-label={t.status}>{source.ok ? t.ok : t.failed}</td>
                 <td data-label={t.items}>{source.itemCount}</td>
-                <td data-label={t.lastRun}>{source.lastRunAt.slice(0, 19).replace("T", " ")}</td>
+                <td data-label={t.lastRun}>{formatUtcDateTime(source.lastRunAt, lang)}</td>
                 <td>
                   <a href={source.url} target="_blank" rel="noreferrer">
                     {source.url}

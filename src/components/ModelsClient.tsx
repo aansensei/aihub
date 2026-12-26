@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { formatUtcDate } from "@/lib/dates";
 import type { ModelRecord } from "@/lib/types";
 import { useCopy, usePrefs } from "./Providers";
 
@@ -45,8 +46,7 @@ export function ModelsClient({ models }: { models: ModelRecord[] }) {
       <div className="panel model-stage grid">
         <div className="model-toolbar">
           <div>
-            <span className="giant">{models.length}</span>
-            <p className="quiet">{t.modelCount}</p>
+            <p className="page-head"><span className="count-inline">{models.length}</span> <span className="quiet">{t.modelCount}</span></p>
           </div>
           <div className="model-controls">
             <button className="btn" type="button" onClick={() => scroll(-1)} aria-label={t.previous}>←</button>
@@ -92,7 +92,7 @@ export function ModelsClient({ models }: { models: ModelRecord[] }) {
             frame.current = requestAnimationFrame(step);
           }}>
           {groups.map(([day, rows]) => <section key={day} className="timeline-day">
-            <h2 className="timeline-date">{day}</h2>
+            <h2 className="timeline-date">{formatUtcDate(`${day}T00:00:00.000Z`, lang)}</h2>
             <div className="timeline-cards">
               {rows.map((model) => <article key={model.id} className={`panel card model-card${picked.includes(model.id) ? " picked" : ""}`}>
                 <div className="meta">{model.vendor} · {model.sourceId}</div>

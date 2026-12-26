@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { itemHref } from "@/lib/browser-catalog";
+import { formatUtcDate } from "@/lib/dates";
 import type { HubItem } from "@/lib/types";
 import { useCopy, usePrefs } from "./Providers";
 
@@ -13,7 +14,7 @@ export function ItemCard({ item, isNew, reason }: { item: HubItem; isNew?: boole
     <article className="panel card">
       <div className="meta">
         <span>{item.sourceName}</span>
-        <span>{new Date(item.publishedAt).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-US", { timeZone: "UTC" })}</span>
+        <span>{formatUtcDate(item.publishedAt, lang)}</span>
         {isNew ? <span className="lamp">{t.newItem}</span> : null}
         {item.hiringSignal ? <span>{t.hiring}</span> : null}
       </div>
@@ -28,7 +29,7 @@ export function ItemCard({ item, isNew, reason }: { item: HubItem; isNew?: boole
       <p className="readable">{summary || item.excerpt}</p>
       {!item.summaryAi ? <p className="quiet">{t.noAi}</p> : null}
       <div className="meta">
-        <a href={item.url} target="_blank" rel="noreferrer">
+        <a className="btn" href={item.url} target="_blank" rel="noreferrer">
           {t.source}
         </a>
         <button className="btn" type="button" aria-pressed={saved.includes(item.id)} onClick={() => toggleSaved(item.id)}>

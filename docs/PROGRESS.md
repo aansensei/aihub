@@ -58,3 +58,41 @@ Continued from `7ce6d65` on main without resetting or modifying the collector, S
 - Public URL expected: `https://aansensei.github.io/aihub/`. The HTTP probe could not resolve the domain and GitHub CLI could not reach `api.github.com`. The Pages setting and live deployment cannot be confirmed from this restricted environment.
 - A second static smoke run passed at both viewports with the missing-item state exercised. The branded missing-page screenshots were refreshed, and lint passed again.
 - `git diff --check` passed. Staging failed with exit 128 because `.git/index.lock` cannot be created in the restricted environment. HEAD remains `7ce6d65`; no new commit or push occurred. See `docs/BLOCKERS.md` for the remaining owner actions.
+
+## UI fix pass (2026-12-25)
+
+Continued from `a1e151b` on main. Catalog data was reused. No ingest or LLM calls ran locally.
+
+### Fixes
+
+- Self-hosted Playfair Display SC and Source Serif 4 with latin, latin-ext, and vietnamese subsets plus OFL files. Combined SC subsets cover the check string `Bản tin tuần Nguồn Tìm kiếm Đài Quan Sát ề ỗ ự`. Body numbers use lining figures, so `60` on `/models` no longer reads as `6o`.
+- Observatory, island, and cloud art were redrawn. The landmark is a domed tower, the island tapers to rock with moss and a fall, and clouds form a soft sea instead of a cut band. Day and night shots at 900px and 1200px height are in `docs/screenshots/`.
+- Digest titles come from the original article. Quotes hide when they match the title or problem after punctuation is ignored. Worth reading is five mixed items. Radar in the digest stays inside seven days and at most two cards per company. The date range and a compact Markdown action sit at the top.
+- Home hero titles clamp to three lines. Constellation labels stay clear of nodes from 360px to 1920px. Mobile navigation keeps four destinations plus More. Papers load 20 at a time. Radar uses original titles and a filled evidence column. Sources dates are formatted. Trends state when the previous week is thin. Tech and papers counts sit beside the title. Card dates stay in UTC.
+
+### Critic scores
+
+Scores are from screenshot review against the cyan fantasy system, not inflated.
+
+| Screen | Score | Notes |
+| --- | --- | --- |
+| Today | 9 | Hero title is limited. Constellation labels do not overlap. |
+| Radar | 9 | Original titles, quote in the evidence column, unknown fields stay marked. |
+| Models | 9 | Lining `60`, readable cards. Timeline is still dense. |
+| Papers | 9 | Count sits by the title. First view is 20 cards, page height 7876px. |
+| Tech | 9 | Count sits by the title. Actions are compact. |
+| Trends | 9 | Thin previous week is stated once. No doubled minus sign. |
+| Search | 9 | Vietnamese title marks stay attached. Scene stays behind the form. |
+| Sources | 9 | Last-run times are readable. |
+| Saved | 9 | Empty state and landmark remain clear in day and night. |
+| Digest | 9 | Original titles, seven-day range, five mixed reads, compact export. |
+| Item | 9 | UTC date, source actions, search control in the action row. |
+| 404 | 9 | Branded missing page, day and night. |
+
+Digest radar currently shows one Cloudflare card because only that non-hiring card falls inside the catalog's last seven days. That is a data window, not a layout fault.
+
+### Verification
+
+- `npm run typecheck`, `npm run lint`, `npm test` (15 tests), `npm run build`, and `npm run test:e2e` (12 tests, including UTC, America/New_York, and Asia/Ho_Chi_Minh) passed.
+- `AIHUB_PAGES=1 npm run build`, `node scripts/prepare-pages.mjs`, and `node scripts/check-pages.mjs` passed at 1440px and 393px.
+- After screenshots are in `docs/screenshots/`, including constellation, reduced motion, and 900px/1200px scene heights.

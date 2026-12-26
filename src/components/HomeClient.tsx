@@ -1,5 +1,6 @@
 "use client";
 
+import { sameText } from "@/lib/digest";
 import type { HubItem, RadarItem } from "@/lib/types";
 import { Constellation } from "./Constellation";
 import { ItemCard } from "./ItemCard";
@@ -10,6 +11,7 @@ export function HomeClient({
   recent,
   finding,
   radarFinding,
+  findingTitle,
   topics,
   meta,
 }: {
@@ -17,6 +19,7 @@ export function HomeClient({
   recent: HubItem[];
   finding?: HubItem;
   radarFinding?: RadarItem;
+  findingTitle?: string;
   topics: { topic: string; count: number }[];
   meta: { paperCount14d?: number; sourceOk?: number; tokensUsed?: number; tokenCap?: number } | null;
 }) {
@@ -33,13 +36,11 @@ export function HomeClient({
           {radarFinding ? (
             <>
               <p className="radar-company">{radarFinding.company}</p>
-              <h1>{radarFinding.problem}</h1>
-              <p className="readable">
-                {radarFinding.whyPain && radarFinding.whyPain !== "unknown" && radarFinding.whyPain !== radarFinding.problem
-                  ? radarFinding.whyPain
-                  : `“${radarFinding.quote}”`}
-              </p>
-              <a href={radarFinding.url} target="_blank" rel="noreferrer">
+              <h1>{findingTitle || radarFinding.problem}</h1>
+              {sameText(radarFinding.problem, findingTitle || "") ? null : (
+                <p className="readable">{radarFinding.problem}</p>
+              )}
+              <a className="btn" href={radarFinding.url} target="_blank" rel="noreferrer">
                 {t.source}
               </a>
             </>
