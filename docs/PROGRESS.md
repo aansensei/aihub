@@ -97,3 +97,9 @@ Digest radar currently shows one Cloudflare card because only that non-hiring ca
 - `AIHUB_PAGES=1 npm run build`, `node scripts/prepare-pages.mjs`, and `node scripts/check-pages.mjs` passed at 1440px and 393px.
 - After screenshots are in `docs/screenshots/`, including constellation, reduced motion, and 900px/1200px scene heights.
 - Commit `aad4347` is on `main`. Workflows `ci` (`51877693287`) and `pages` (`51877693301`) succeeded. Live home and digest at `https://aansensei.dev/aihub/` load Playfair Display SC, lining numbers, the seven-day digest range, and original article titles, with no console errors.
+
+## Twice-daily live collection (2026-12-26)
+
+- Ingest schedule is 06:00 and 18:00 UTC (13:00 and 01:00 Vietnam time), plus workflow_dispatch.
+- Pages keeps the push trigger for ordinary main commits and uses `workflow_run` after ingest, because `GITHUB_TOKEN` pushes do not start push workflows.
+- Collection still runs only in GitHub Actions. Local ingest was not run.

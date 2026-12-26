@@ -2,6 +2,8 @@
 
 - Next.js App Router, TypeScript strict, SQLite FTS5, and Zod stay as the default stack.
 - Live collection runs only in GitHub Actions. Local `npm run ingest` exists for the workflow, not for AanSensei's machine.
+- Ingest runs twice daily at 06:00 and 18:00 UTC, which is 13:00 and 01:00 Vietnam time, and can still be started with workflow_dispatch.
+- Pages rebuilds after a successful ingest through `workflow_run`, because the ingest commit is pushed with `GITHUB_TOKEN` and does not trigger the Pages push workflow.
 - The web reads `data/catalog.json` and rebuilds `.data/hub.db` when the catalog mtime changes.
 - Radar cards without an LLM key are extracted from source titles and excerpts. Missing fields are marked `unknown`. Quotes must appear in the source text.
 - Cohere, Meta AI, and xAI use public community feeds from Olshansk/rss-feeds because the official sites have no usable RSS.

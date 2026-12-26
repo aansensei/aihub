@@ -2,7 +2,9 @@ name: ingest
 
 on:
   schedule:
+    # 06:00 and 18:00 UTC are 13:00 and 01:00 Vietnam time.
     - cron: "0 6 * * *"
+    - cron: "0 18 * * *"
   workflow_dispatch:
 
 permissions:

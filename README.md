@@ -28,11 +28,12 @@ The local app reads `data/catalog.json` and builds a SQLite index. It does not s
 
 ## Collect data
 
-Live collection runs only in GitHub Actions.
+Live collection runs only in GitHub Actions, twice daily at 06:00 and 18:00 UTC (13:00 and 01:00 Vietnam time).
 
-1. Open Actions and run **ingest**, or wait for the daily schedule.
+1. Open Actions and run **ingest**, or wait for the twice-daily schedule.
 2. The workflow writes JSON into `data/` and commits it.
-3. `git pull`, then restart `npm run dev`.
+3. After a successful ingest, the Pages workflow rebuilds https://aansensei.dev/aihub/.
+4. `git pull`, then restart `npm run dev`.
 
 Do not run `npm run ingest` on a personal machine if you want to follow the project rule. The script exists so the workflow can call it.
 
@@ -70,7 +71,7 @@ The header mark and browser icons come from the provided favicon pack. Files liv
 
 ## GitHub Pages
 
-The Pages workflow builds only from main and deploys the static export to https://aansensei.dev/aihub/. In Settings > Pages, select GitHub Actions as the source. The workflow also runs after a successful ingest.
+The Pages workflow builds only from main and deploys the static export to https://aansensei.dev/aihub/. In Settings > Pages, select GitHub Actions as the source. Ingest commits use `GITHUB_TOKEN`, which does not start a push workflow, so Pages also runs after a successful ingest.
 
 For a local Pages-compatible build:
 
