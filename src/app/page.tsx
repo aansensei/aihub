@@ -1,7 +1,7 @@
 import { catalogExists, getMeta, listItems, listRadar, topicCounts } from "@/lib/db";
 import { HomeClient } from "@/components/HomeClient";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export default function TodayPage() {
   if (!catalogExists()) {

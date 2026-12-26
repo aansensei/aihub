@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { itemHref } from "@/lib/browser-catalog";
 import type { HubItem } from "@/lib/types";
 import { useCopy, usePrefs } from "./Providers";
 
 export function ItemCard({ item, isNew, reason }: { item: HubItem; isNew?: boolean; reason?: string }) {
   const t = useCopy();
-  const { lang, saved, toggleSaved, toggleRead } = usePrefs();
+  const { lang, saved, read, toggleSaved, toggleRead } = usePrefs();
   const summary = lang === "vi" ? item.summaryVi?.one || item.summaryAi?.one : item.summaryEn?.one || item.summaryAi?.one;
   return (
     <article className="panel card">
@@ -17,7 +18,7 @@ export function ItemCard({ item, isNew, reason }: { item: HubItem; isNew?: boole
         {item.hiringSignal ? <span>{t.hiring}</span> : null}
       </div>
       <h3>
-        <Link href={`/item/${item.id}`}>{item.title}</Link>
+        <Link href={itemHref(item.id)}>{item.title}</Link>
       </h3>
       {reason ? (
         <p className="quiet">
@@ -30,10 +31,10 @@ export function ItemCard({ item, isNew, reason }: { item: HubItem; isNew?: boole
         <a href={item.url} target="_blank" rel="noreferrer">
           {t.source}
         </a>
-        <button className="btn" type="button" onClick={() => toggleSaved(item.id)}>
+        <button className="btn" type="button" aria-pressed={saved.includes(item.id)} onClick={() => toggleSaved(item.id)}>
           {saved.includes(item.id) ? t.savedOn : t.save}
         </button>
-        <button className="btn" type="button" onClick={() => toggleRead(item.id)}>
+        <button className="btn" type="button" aria-pressed={read.includes(item.id)} onClick={() => toggleRead(item.id)}>
           {t.read}
         </button>
       </div>

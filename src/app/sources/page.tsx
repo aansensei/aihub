@@ -1,7 +1,7 @@
 import { catalogExists, getMeta, listSources } from "@/lib/db";
 import { SourcesClient } from "@/components/SourcesClient";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export default function SourcesPage() {
   if (!catalogExists()) return <section className="panel"><p>No catalog yet.</p></section>;

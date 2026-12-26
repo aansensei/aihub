@@ -67,3 +67,20 @@ The header mark and browser icons come from the provided favicon pack. Files liv
 - `npm run lint` lint
 - `npm run typecheck` TypeScript
 - `npm run ingest` workflow collection entry
+
+## GitHub Pages
+
+The Pages workflow builds only from main and deploys the static export to https://aansensei.dev/aihub/. In Settings > Pages, select GitHub Actions as the source. The workflow also runs after a successful ingest.
+
+For a local Pages-compatible build:
+
+```powershell
+$env:AIHUB_PAGES = "1"
+npm run build
+node scripts/prepare-pages.mjs
+Remove-Item Env:AIHUB_PAGES
+```
+
+The export is in `out/`. Search, item details and saved items read the existing catalog snapshot on demand in the browser. No server-side API or live collection is required on Pages.
+
+Item links use `/item/?id=...`; the former `/item/<id>` routes are not exported. The legacy `/api/search` route now provides a compact catalog snapshot rather than a request-time query API.

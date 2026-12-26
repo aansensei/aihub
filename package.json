@@ -6,7 +6,7 @@
   "description": "AI HUB observatory for papers, models, new tech, and Big Tech problems.",
   "scripts": {
     "dev": "tsx scripts/index-db.ts && next dev",
-    "build": "tsx scripts/index-db.ts && next build",
+    "build": "tsx scripts/index-db.ts && next build --webpack",
     "start": "next start",
     "ingest": "tsx scripts/ingest.ts",
     "index": "tsx scripts/index-db.ts",

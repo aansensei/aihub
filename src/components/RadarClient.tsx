@@ -4,150 +4,94 @@ import { useMemo, useState } from "react";
 import type { RadarCluster, RadarItem } from "@/lib/types";
 import { useCopy } from "./Providers";
 
-function label(value: string, unknown: string) {
-  return !value || value === "unknown" ? unknown : value;
-}
-
 function confidenceLabel(card: RadarItem, t: ReturnType<typeof useCopy>) {
-  if (card.confidence === "high") return t.confidenceHigh;
-  if (card.confidence === "low") return t.confidenceLow;
-  return t.confidenceMedium;
+  return card.confidence === "high" ? t.confidenceHigh : card.confidence === "low" ? t.confidenceLow : t.confidenceMedium;
 }
 
 function moveLabel(card: RadarItem, t: ReturnType<typeof useCopy>) {
-  if (card.hiringSignal) return t.moveHiring;
   const hay = `${card.problem} ${card.quote}`.toLowerCase();
+  if (card.hiringSignal) return t.moveHiring;
   if (hay.includes("outage") || hay.includes("downtime")) return t.moveOutage;
   if (hay.includes("cold start")) return t.moveCold;
   return t.moveBench;
 }
 
+function supported(value: string, card: RadarItem) {
+  return Boolean(value && value !== "unknown" && value !== card.quote && value !== card.problem);
+}
+
 function RadarFields({ card }: { card: RadarItem }) {
   const t = useCopy();
-  return (
+  const fields = [
+    [t.relatedPassage, card.whyPain],
+    [t.tried, card.tried],
+    [t.missing, card.missing],
+  ].filter(([, value]) => supported(value, card));
+  const absent = [t.relatedPassage, t.tried, t.missing].filter((name) => !fields.some(([label]) => label === name));
+  return <div className="grid">
     <dl className="radar-fields">
-      <div>
-        <dt>{t.whyPain}</dt>
-        <dd>{card.hiringSignal ? t.hiringLead : label(card.whyPain, t.unknown)}</dd>
-      </div>
-      <div>
-        <dt>{t.tried}</dt>
-        <dd>{label(card.tried, t.unknown)}</dd>
-      </div>
-      <div>
-        <dt>{t.missing}</dt>
-        <dd>{label(card.missing, t.unknown)}</dd>
-      </div>
-      <div>
-        <dt>{t.skills}</dt>
-        <dd>{card.skills.join(" · ") || t.unknown}</dd>
-      </div>
-      <div>
-        <dt>{t.developerMove}</dt>
-        <dd>
-          {moveLabel(card, t)} <span className="quiet">({t.suggestion})</span>
-        </dd>
-      </div>
+      {fields.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
+      <div><dt>{t.skills}</dt><dd>{card.skills.join(" · ") || t.unknown}</dd></div>
+      <div><dt>{t.developerMove} ({t.suggestion})</dt><dd>{moveLabel(card, t)}</dd></div>
     </dl>
-  );
+    {absent.length ? <p className="radar-unknown">{t.unreported}: {absent.join(", ")}.</p> : null}
+  </div>;
+}
+
+function Evidence({ card, showQuote = true }: { card: RadarItem; showQuote?: boolean }) {
+  const t = useCopy();
+  return <>
+    <p className="quiet">{t.quote} · {card.sourceId}</p>
+    {showQuote ? <blockquote className="readable">{card.quote}</blockquote> : null}
+    <a className="btn" href={card.url} target="_blank" rel="noreferrer">{t.source} ↗</a>
+  </>;
+}
+
+function CaseMeta({ card }: { card: RadarItem }) {
+  const t = useCopy();
+  return <><p className="radar-company">{card.company}</p><div className="meta"><span>{card.claimKind === "company" ? t.companySaid : t.inferred}</span>{card.claimKind === "company" ? <span>{t.noAi}</span> : null}<span>{confidenceLabel(card, t)}</span>{card.publishedAt ? <span>{card.publishedAt.slice(0, 10)}</span> : null}</div></>;
 }
 
 export function RadarClient({ cards, clusters }: { cards: RadarItem[]; clusters: RadarCluster[] }) {
   const t = useCopy();
-  const [topic, setTopic] = useState("all");
-  const blogCards = cards.filter((card) => !card.hiringSignal);
+  const [topic, setTopic] = useState("");
+  const [clusterId, setCluster] = useState("");
+  const [count, setCount] = useState(12);
+  const blogCards = useMemo(() => cards.filter((card) => !card.hiringSignal), [cards]);
   const hiringCards = cards.filter((card) => card.hiringSignal);
-  const topics = useMemo(() => ["all", ...new Set(blogCards.flatMap((card) => card.skills))], [blogCards]);
-  const shown = blogCards.filter((card) => topic === "all" || card.skills.includes(topic));
+  const topics = [...new Set(blogCards.flatMap((card) => card.skills))].sort();
+  const shown = blogCards.filter((card) => (!topic || card.skills.includes(topic)) && (!clusterId || card.clusterId === clusterId));
   const featured = shown[0];
-  const cluster = clusters.find((row) => row.id === featured?.clusterId);
-
+  const groups = clusters.filter((row) => row.companies.length > 1 && blogCards.some((card) => card.clusterId === row.id)).sort((a, b) => b.companies.length - a.companies.length);
+  const cluster = clusters.find((row) => row.id === clusterId);
   return (
     <section className="grid">
       <h1>{t.radar}</h1>
-      <p className="quiet">{t.radarLead}</p>
-      <div className="meta">
-        {topics.map((name) => (
-          <button key={name} className="btn" type="button" onClick={() => setTopic(name)} aria-pressed={topic === name}>
-            {name === "all" ? t.all : name}
-          </button>
-        ))}
+      <div className="panel grid">
+        <div className="radar-toolbar radar-intro"><strong className="radar-count">{blogCards.length} {t.items}</strong><p className="quiet">{t.radarLead}</p></div>
+        <div className="radar-toolbar">
+          <label>{t.topicHint}<select className="field" value={topic} onChange={(event) => { setTopic(event.target.value); setCount(12); }}><option value="">{t.all}</option>{topics.map((name) => <option key={name}>{name}</option>)}</select></label>
+          <label>{t.cluster}<select className="field" value={clusterId} onChange={(event) => { setCluster(event.target.value); setCount(12); }}><option value="">{t.all}</option>{groups.map((row) => <option value={row.id} key={row.id}>{row.title} ({row.companies.length})</option>)}</select></label>
+        </div>
+        {cluster ? <p className="quiet">{cluster.companies.join(" · ")}</p> : null}
+        {shown.length !== blogCards.length ? <p aria-live="polite">{shown.length} {t.items}</p> : null}
       </div>
-      {shown.length === 0 ? <p className="panel">{t.radarEmpty}</p> : null}
-      {featured ? (
-        <article className="panel radar-feature">
-          <p className="radar-company">{featured.company}</p>
-          <div className="meta">
-            <span>{featured.claimKind === "company" ? t.companySaid : t.inferred}</span>
-            <span>{confidenceLabel(featured, t)}</span>
-            {featured.publishedAt ? <span>{featured.publishedAt.slice(0, 10)}</span> : null}
-          </div>
-          <h2>{featured.problem}</h2>
-          {cluster && cluster.companies.length > 1 ? (
-            <p className="quiet">
-              {t.cluster}: {cluster.title} · {cluster.companies.join(" · ")}
-            </p>
-          ) : null}
-          <RadarFields card={featured} />
-          {featured.quote !== featured.problem ? (
-            <>
-              <p className="quiet">{t.quote}</p>
-              <blockquote className="readable">“{featured.quote}”</blockquote>
-            </>
-          ) : (
-            <blockquote className="readable">“{featured.quote}”</blockquote>
-          )}
-          <a href={featured.url} target="_blank" rel="noreferrer">
-            {t.source}
-          </a>
-        </article>
-      ) : null}
+      {!featured ? <p className="panel">{t.radarEmpty}</p> : <article className="panel radar-feature">
+        <div className="radar-main"><CaseMeta card={featured}/>{featured.problem === featured.quote ? <blockquote className="radar-problem-quote"><h2>{featured.problem}</h2></blockquote> : <h2>{featured.problem}</h2>}<RadarFields card={featured}/></div>
+        <aside className="radar-evidence"><Evidence card={featured} showQuote={featured.problem !== featured.quote}/></aside>
+      </article>}
       <div className="grid cards">
-        {shown.slice(1).map((card) => (
-          <article key={card.id} className="panel card">
-            <p className="radar-company">{card.company}</p>
-            <div className="meta">
-              <span>{card.claimKind === "company" ? t.companySaid : t.inferred}</span>
-            </div>
-            <h2>{card.problem}</h2>
-            <p>
-              <strong>{t.whyPain}:</strong> {label(card.whyPain, t.unknown)}
-            </p>
-            <p className="quiet">
-              <strong>{t.tried}:</strong> {label(card.tried, t.unknown)}
-            </p>
-            <p className="quiet">
-              <strong>{t.missing}:</strong> {label(card.missing, t.unknown)}
-            </p>
-            <blockquote className="readable">“{card.quote}”</blockquote>
-            <a href={card.url} target="_blank" rel="noreferrer">
-              {t.source}
-            </a>
-          </article>
-        ))}
+        {shown.slice(1, count).map((card) => <article key={card.id} className="panel radar-case">
+          <CaseMeta card={card}/><h2>{card.problem}</h2>
+          {card.quote !== card.problem ? <blockquote>{card.quote}</blockquote> : null}
+          <details><summary>{t.evidenceDetails}</summary><RadarFields card={card}/></details>
+          <a href={card.url} target="_blank" rel="noreferrer">{t.source} ↗</a>
+        </article>)}
       </div>
-      {hiringCards.length ? (
-        <section className="grid">
-          <h2>{t.hiring}</h2>
-          <p className="quiet">{t.hiringLead}</p>
-          <div className="grid cards">
-            {hiringCards.slice(0, 12).map((card) => (
-              <article key={card.id} className="panel card">
-                <div className="meta">
-                  <span>{card.company}</span>
-                  <span>{t.hiring}</span>
-                </div>
-                <h2>{card.problem}</h2>
-                <p className="quiet">{card.skills.join(" · ") || t.unknown}</p>
-                <blockquote className="readable">“{card.quote}”</blockquote>
-                <a href={card.url} target="_blank" rel="noreferrer">
-                  {t.source}
-                </a>
-              </article>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      {shown.length > count ? <button className="btn main" type="button" onClick={() => setCount((value) => value + 12)}>{t.more}</button> : null}
+      {hiringCards.length ? <section className="grid"><h2>{t.hiring}</h2><p className="panel">{t.hiringLead}</p><div className="grid cards">
+        {hiringCards.slice(0,12).map((card) => <article className="panel radar-case" key={card.id}><CaseMeta card={card}/><h2>{card.problem}</h2><Evidence card={card}/></article>)}
+      </div></section> : null}
     </section>
   );
 }

@@ -40,6 +40,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     const prev = Number(localStorage.getItem("lastVisit") || 0);
     queueMicrotask(() => {
       setLangState(storedLang);
+      document.documentElement.lang = storedLang;
       setSaved(storedSaved);
       setRead(storedRead);
       setFollows(storedFollows);
@@ -55,6 +56,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       lang,
       setLang: (next) => {
         setLangState(next);
+        document.documentElement.lang = next;
         localStorage.setItem("lang", next);
       },
       saved,

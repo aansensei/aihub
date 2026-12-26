@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { basePath } from "@/lib/browser-catalog";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCopy, usePrefs } from "./Providers";
@@ -53,7 +54,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <>
       <header className="top">
         <Link className="brand" href="/">
-          <Image className="brand-mark" src="/favicon.svg" alt="" width={44} height={44} unoptimized />
+          <Image className="brand-mark" src={basePath + "/favicon.svg"} alt="" width={44} height={44} unoptimized />
           <span className="brand-text">
             <strong>{t.brand}</strong>
             <span>{t.place}</span>
@@ -61,7 +62,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </Link>
         <nav className="pages" aria-label="Primary">
           {LINKS.map(([href, key]) => (
-            <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>
+            <Link key={href} href={href} aria-current={path.replace(/\/$/, "") === href.replace(/\/$/, "") ? "page" : undefined}>
               {t[key]}
             </Link>
           ))}
@@ -78,11 +79,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
       </header>
-      <main>{children}</main>
+      <main id="main-content">{children}</main>
       <nav className="mobile-nav panel" aria-label="Mobile">
         {LINKS.map(([href, key]) => (
-          <Link key={href} className="btn" href={href} aria-current={path === href ? "page" : undefined}>
-            {t[key]}
+          <Link key={href} className="btn" href={href} aria-label={t[key]} aria-current={path.replace(/\/$/, "") === href.replace(/\/$/, "") ? "page" : undefined}>
+            {key === "digest" ? (lang === "vi" ? "Bản tin" : "Digest") : t[key]}
           </Link>
         ))}
       </nav>

@@ -1,7 +1,7 @@
 import { catalogExists, listItems, listRadar } from "@/lib/db";
 import { DigestClient } from "@/components/DigestClient";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export default function DigestPage() {
   if (!catalogExists()) return <section className="panel"><p>No catalog yet.</p></section>;

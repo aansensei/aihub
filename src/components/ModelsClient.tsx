@@ -2,149 +2,131 @@
 
 import { useMemo, useRef, useState } from "react";
 import type { ModelRecord } from "@/lib/types";
-import { useCopy } from "./Providers";
+import { useCopy, usePrefs } from "./Providers";
 
 export function ModelsClient({ models }: { models: ModelRecord[] }) {
   const t = useCopy();
+  const { lang } = usePrefs();
   const scroller = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; left: number; vx: number; t: number } | null>(null);
+  const drag = useRef<{ x: number; vx: number; t: number } | null>(null);
+  const frame = useRef(0);
   const [picked, setPicked] = useState<string[]>([]);
-
-  function toggle(id: string) {
-    setPicked((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length >= 4 ? cur : [...cur, id]));
-  }
-
+  const [vendor, setVendor] = useState("");
   const compared = models.filter((model) => picked.includes(model.id));
+  const vendors = [...new Set(models.map((model) => model.vendor))].sort();
   const groups = useMemo(() => {
     const map = new Map<string, ModelRecord[]>();
-    for (const model of models) {
+    for (const model of models.filter((row) => !vendor || row.vendor === vendor)) {
       const day = model.releasedAt.slice(0, 10);
-      const list = map.get(day) ?? [];
-      list.push(model);
-      map.set(day, list);
+      map.set(day, [...(map.get(day) ?? []), model]);
     }
     return [...map.entries()];
-  }, [models]);
+  }, [models, vendor]);
 
   function weights(model: ModelRecord) {
-    if (model.openWeights === true) return t.openWeights;
-    if (model.openWeights === false) return t.closedWeights;
-    return t.unknown;
+    return model.openWeights === true ? t.openWeights : model.openWeights === false ? t.closedWeights : t.unknown;
   }
+
+  function scroll(direction: number) {
+    const el = scroller.current;
+    if (el) el.scrollBy({ left: direction * Math.min(el.clientWidth, 640), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
+
+  function toggle(id: string) {
+    setPicked((cur) => cur.includes(id) ? cur.filter((x) => x !== id) : cur.length >= 4 ? cur : [...cur, id]);
+  }
+
+  const unit = lang === "vi" ? "USD / triệu token" : "USD / million tokens";
+  const price = (model: ModelRecord) => `${model.priceIn ?? t.unknown} / ${model.priceOut ?? t.unknown}`;
 
   return (
     <section className="grid">
       <h1>{t.models}</h1>
-      <p>
-        <span className="giant">{models.length}</span> {t.modelCount}
-      </p>
-      <p className="quiet">{t.modelsLead}</p>
-      <div
-        className="timeline"
-        ref={scroller}
-        onPointerDown={(e) => {
-          const el = scroller.current;
-          if (!el) return;
-          drag.current = { x: e.clientX, left: el.scrollLeft, vx: 0, t: performance.now() };
-        }}
-        onPointerMove={(e) => {
-          const el = scroller.current;
-          if (!el || !drag.current) return;
-          const dx = e.clientX - drag.current.x;
-          el.scrollLeft = drag.current.left - dx;
-          const now = performance.now();
-          drag.current.vx = dx / Math.max(16, now - drag.current.t);
-          drag.current.t = now;
-        }}
-        onPointerUp={() => {
-          const el = scroller.current;
-          const state = drag.current;
-          drag.current = null;
-          if (!el || !state) return;
-          let v = state.vx * 18;
-          const step = () => {
-            v *= 0.95;
-            el.scrollLeft -= v;
-            if (Math.abs(v) > 0.4) requestAnimationFrame(step);
-          };
-          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(step);
-        }}
-      >
-        {groups.map(([day, rows]) => (
-          <div key={day} className="timeline-day">
-            <p className="timeline-date">{day}</p>
-            <div className="timeline-cards">
-              {rows.map((model) => (
-                <article key={model.id} className={`panel card model-card${picked.includes(model.id) ? " picked" : ""}`}>
-                  <div className="meta">
-                    <span>{model.vendor}</span>
-                    <span>{model.sourceId}</span>
-                  </div>
-                  <h2>{model.name}</h2>
-                  <p className="quiet">{model.kind}</p>
-                  <p>{t.context}: {model.contextTokens ?? t.unknown}</p>
-                  <p>{t.price}: {model.priceIn ?? t.unknown} / {model.priceOut ?? t.unknown}</p>
-                  <p className="quiet">{t.license}: {model.license ?? t.unknown}</p>
-                  <p className="quiet">{t.weights}: {weights(model)}</p>
-                  <button className="btn" type="button" onClick={() => toggle(model.id)} aria-pressed={picked.includes(model.id)}>
-                    {t.compare}
-                  </button>
-                  {model.benchmarks.map((bench) => (
-                    <p key={bench.name}>
-                      {bench.name}: {bench.score} ({t.selfReported})
-                    </p>
-                  ))}
-                  <a href={model.url} target="_blank" rel="noreferrer">
-                    {t.source}
-                  </a>
-                </article>
-              ))}
-            </div>
+      <div className="panel model-stage grid">
+        <div className="model-toolbar">
+          <div>
+            <span className="giant">{models.length}</span>
+            <p className="quiet">{t.modelCount}</p>
           </div>
-        ))}
-      </div>
-      {compared.length >= 2 ? (
-        <div className="panel compare-table">
-          <table>
-            <thead>
-              <tr>
-                <th>{t.models}</th>
-                {compared.map((model) => (
-                  <th key={model.id}>{model.name}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th>{t.context}</th>
-                {compared.map((model) => (
-                  <td key={model.id}>{model.contextTokens ?? t.unknown}</td>
-                ))}
-              </tr>
-              <tr>
-                <th>{t.price}</th>
-                {compared.map((model) => (
-                  <td key={model.id}>{model.priceIn ?? t.unknown} / {model.priceOut ?? t.unknown}</td>
-                ))}
-              </tr>
-              <tr>
-                <th>{t.license}</th>
-                {compared.map((model) => (
-                  <td key={model.id}>{model.license ?? t.unknown}</td>
-                ))}
-              </tr>
-              <tr>
-                <th>{t.openWeights}</th>
-                {compared.map((model) => (
-                  <td key={model.id}>{weights(model)}</td>
-                ))}
-              </tr>
-            </tbody>
-          </table>
+          <div className="model-controls">
+            <button className="btn" type="button" onClick={() => scroll(-1)} aria-label={t.previous}>←</button>
+            <button className="btn" type="button" onClick={() => scroll(1)} aria-label={t.next}>→</button>
+          </div>
         </div>
-      ) : (
-        <p className="quiet">{t.compare}: 2-4</p>
-      )}
+        <p className="quiet">{t.modelsLead}</p>
+        <div className="model-toolbar">
+          <label>{t.companyHint} <select className="field" value={vendor} onChange={(event) => { setVendor(event.target.value); if (scroller.current) scroller.current.scrollLeft = 0; }}>
+            <option value="">{t.all}</option>
+            {vendors.map((name) => <option key={name}>{name}</option>)}
+          </select></label>
+          <a className="btn" href="#comparison">{t.compare} {picked.length}/4</a>
+        </div>
+        <div className="timeline" ref={scroller} tabIndex={0} aria-label={t.modelsLead}
+          onPointerDown={(event) => {
+            cancelAnimationFrame(frame.current);
+            if (event.pointerType !== "mouse" || event.button !== 0 || (event.target as HTMLElement).closest("a,button")) return;
+            drag.current = { x: event.clientX, vx: 0, t: performance.now() };
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={(event) => {
+            const el = scroller.current, state = drag.current;
+            if (!el || !state) return;
+            const now = performance.now(), dx = event.clientX - state.x;
+            el.scrollLeft -= dx;
+            state.vx = dx / Math.max(8, now - state.t);
+            state.x = event.clientX;
+            state.t = now;
+          }}
+          onPointerCancel={() => { drag.current = null; }}
+          onPointerUp={() => {
+            const el = scroller.current, state = drag.current;
+            drag.current = null;
+            if (!el || !state || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            let v = Math.max(-40, Math.min(40, state.vx * 16));
+            const step = () => {
+              if (document.hidden || !el.isConnected) return;
+              v *= .92;
+              el.scrollLeft -= v;
+              if (Math.abs(v) > .5) frame.current = requestAnimationFrame(step);
+            };
+            frame.current = requestAnimationFrame(step);
+          }}>
+          {groups.map(([day, rows]) => <section key={day} className="timeline-day">
+            <h2 className="timeline-date">{day}</h2>
+            <div className="timeline-cards">
+              {rows.map((model) => <article key={model.id} className={`panel card model-card${picked.includes(model.id) ? " picked" : ""}`}>
+                <div className="meta">{model.vendor} · {model.sourceId}</div>
+                <h2>{model.name}</h2>
+                <p className="quiet">{model.kind}</p>
+                <dl>
+                  <div><dt>{t.context}</dt><dd>{model.contextTokens?.toLocaleString(lang) ?? t.unknown}</dd></div>
+                  <div><dt>{t.price}</dt><dd>{price(model)}<br/><small>{unit}</small></dd></div>
+                  <div><dt>{t.license}</dt><dd>{model.license ?? t.unknown}</dd></div>
+                  <div><dt>{t.weights}</dt><dd>{weights(model)}</dd></div>
+                </dl>
+                {model.benchmarks.length > 0 ? <details><summary>{t.selfReported}</summary>{model.benchmarks.map((bench) => <p key={bench.name}>{bench.name}: {bench.score}</p>)}</details> : null}
+                <div className="model-actions">
+                  <button className="btn" type="button" aria-pressed={picked.includes(model.id)} disabled={picked.length === 4 && !picked.includes(model.id)} onClick={() => toggle(model.id)}>{t.compare}</button>
+                  <a href={model.url} target="_blank" rel="noreferrer">{t.source}</a>
+                </div>
+              </article>)}
+            </div>
+          </section>)}
+        </div>
+      </div>
+      <section id="comparison" className="panel grid compare-table">
+        <div className="model-toolbar"><h2>{t.compare}</h2><span aria-live="polite">{picked.length}/4</span>{picked.length ? <button type="button" className="btn" onClick={() => setPicked([])}>{t.clear}</button> : null}</div>
+        {compared.length >= 2 ? (
+          <table><thead><tr><th scope="col">{t.models}</th>{compared.map((model) => <th scope="col" key={model.id}>{model.name}</th>)}</tr></thead>
+            <tbody>{[
+              [t.context, (model: ModelRecord) => model.contextTokens?.toLocaleString(lang) ?? t.unknown],
+              [t.price, price],
+              [t.license, (model: ModelRecord) => model.license ?? t.unknown],
+              [t.weights, weights],
+            ].map(([label, value]) => <tr key={String(label)}><th scope="row">{String(label)}</th>{compared.map((model) => <td key={model.id}>{(value as (model: ModelRecord) => string)(model)}</td>)}</tr>)}</tbody>
+          </table>
+        ) : <p className="quiet">{t.compare}: 2-4</p>}
+      </section>
     </section>
   );
 }

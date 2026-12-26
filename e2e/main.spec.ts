@@ -19,3 +19,37 @@ test("main screens render without console errors", async ({ page }) => {
   await expect(page.getByRole("dialog")).toBeVisible();
   expect(errors, errors.join("\n")).toEqual([]);
 });
+
+test("saved stays lightweight and search opens a real item", async ({ page }) => {
+  const fetched: string[] = [];
+  page.on("request", (request) => { if (request.url().includes("/catalog.json")) fetched.push(request.url()); });
+  const response = await page.goto("/saved");
+  expect((await response!.body()).length).toBeLessThan(100_000);
+  await expect(page.locator(".empty-state")).toBeVisible();
+  expect(fetched).toHaveLength(0);
+  await page.goto("/search");
+  await page.locator("form button[type=submit]").click();
+  await expect(page.locator("main article").first()).toBeVisible();
+  await page.locator("main article h3 a").first().click();
+  await expect(page.locator("main article h1")).toBeVisible();
+  await page.locator("main article button").first().click();
+  await page.goto("/saved");
+  await expect(page.locator("main article").first()).toBeVisible();
+});
+
+test("model actions and comparison fit the viewport", async ({ page }) => {
+  await page.goto("/models");
+  const cards = page.locator(".model-card");
+  await expect(cards.first()).toBeVisible();
+  const widths = await cards.evaluateAll((elements) => elements.map((element) => {
+    const action = element.querySelector(".model-actions")!;
+    return { card: element.clientWidth, actions: action.scrollWidth, available: action.clientWidth };
+  }));
+  expect(widths.every(({ actions, available }) => actions <= available + 1)).toBeTruthy();
+  await cards.nth(0).getByRole("button").click();
+  await cards.nth(1).getByRole("button").click();
+  await expect(page.locator("#comparison table")).toBeVisible();
+  await page.goto("/radar");
+  await expect(page.locator(".radar-feature blockquote")).toBeVisible();
+  await expect(page.locator(".radar-feature a[href^='http']")).toBeVisible();
+});

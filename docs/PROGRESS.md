@@ -27,3 +27,34 @@
 - Fresh SQLite index now creates schema before reading `meta`, so CI builds with a catalog and an empty `.data/` directory.
 - Favicon zip hashes match `public/` copies.
 - `docs/sample-checks.json`, `docs/lighthouse.json`, `docs/screenshots/`.
+
+## Critical frontend and Pages handoff (2026-12-25)
+
+Continued from `7ce6d65` on main without resetting or modifying the collector, SQLite schema, source list, or catalog. No collection or LLM calls ran locally.
+
+### Frontend completed
+
+- Shared navigation has active-route states, single-line mobile labels, larger touch targets, consistent day/night contrast, and reduced-motion support. The original brand and icon artwork is unchanged.
+- Radar uses source evidence, separate hiring signals, topic and cluster filters, pagination, and explicit unknown states rather than presenting missing facts or inferred suggestions as source claims. The featured card gives the source passage priority on narrow screens.
+- Models use a horizontally scrollable timeline with touch and pointer navigation, wrapping actions, vendor filters, and a two-to-four-model comparison. Prices retain the catalog's per-million-token unit.
+- Papers, technology, digest, trends, sources, saved, search, and item detail inherit the responsive layout and typography. Search and item pages use real catalog data. Saved loads the snapshot only when there is saved or followed content; the empty production HTML measured 9,971 bytes before the final cosmetic pass.
+- The GitHub Pages workflow exports the app from main, with `/aihub/` paths and a catalog snapshot loaded on demand. Item URLs now use `/item/?id=...`; old dynamic detail URLs are not exported. The legacy search endpoint is a static compact snapshot, not a request-time query API.
+- Inter regular and semibold are served locally under OFL. The requested display and reading serif faces use system fallbacks when unavailable, so typography is not an exact match for the design system.
+
+### Verification and remaining critic work
+
+- Production Next.js build, ESLint, TypeScript, and 11 unit tests passed. Headless Playwright passed all six tests across desktop and mobile, including navigation with no console errors on the ten core routes, model action bounds, comparison, Radar source evidence, and the real-item search/save flow.
+- The first headless screenshot run covered desktop/mobile day, night and reduced motion, with document-width checks at 360, 393, 430, 1280, 1440 and 1920 pixels. Review identified overly tall mobile Radar and Models headers and a transient navigation contrast issue; these were tightened in the final pass.
+- The final screenshot workflow wrote 74 PNGs, including real item detail and the missing-page route, with no document overflow or mobile navigation clipping reported at the six widths. Screenshots are in `docs/screenshots/`.
+- The formal critic gate is not signed off. Radar has a clearer evidence hierarchy, but its extractive source leads still vary in clarity. Models are more usable but the timeline remains information-heavy. Papers, technology, digest and sources share a consistent layout but need independent critique for distinctive visual identity. Today, Trends, Search, Saved and detail/error states need independent rubric scores as well. Three independent critique/revision rounds and a verified 9/10 score on every screen have not been established.
+- The previous Lighthouse report (99 Performance, 96 Accessibility) is historical, not a measurement of these changes. A new run is still needed for the full DONE gate.
+- Upstream LLM secrets and source verification belong to the other half. Source excerpts and evidence remain the only content when AI output is absent.
+
+### Pages evidence
+
+- `AIHUB_PAGES=1 npm run build` exports all 16 static pages and data routes. `out/saved/index.html` is 10,127 bytes and `out/catalog.json` is 4,756,578 bytes.
+- The first plain-file-host smoke test found that Next's client requested dotted segment filenames while the export wrote nested directories. `scripts/prepare-pages.mjs` creates the matching aliases without changing the payload. The Pages workflow runs this before artifact upload.
+- After preparing the export, `scripts/check-pages.mjs` passed headlessly at 1440px and 393px with all core routes, search, real item detail, save, and no HTTP errors or console errors. This is a local static-host verification, not a live Pages deployment.
+- Public URL expected: `https://aansensei.github.io/aihub/`. The HTTP probe could not resolve the domain and GitHub CLI could not reach `api.github.com`. The Pages setting and live deployment cannot be confirmed from this restricted environment.
+- A second static smoke run passed at both viewports with the missing-item state exercised. The branded missing-page screenshots were refreshed, and lint passed again.
+- `git diff --check` passed. Staging failed with exit 128 because `.git/index.lock` cannot be created in the restricted environment. HEAD remains `7ce6d65`; no new commit or push occurred. See `docs/BLOCKERS.md` for the remaining owner actions.

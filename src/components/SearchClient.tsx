@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { filterCatalog, itemHref, readBrowserCatalog } from "@/lib/browser-catalog";
+import type { HubItem } from "@/lib/types";
 import { useCopy } from "./Providers";
-
-type Hit = { id: string; title: string; kind: string; excerpt: string; url: string };
 
 export function SearchClient() {
   const t = useCopy();
@@ -12,44 +12,45 @@ export function SearchClient() {
   const [kind, setKind] = useState("");
   const [company, setCompany] = useState("");
   const [topic, setTopic] = useState("");
+  const [source, setSource] = useState("");
   const [from, setFrom] = useState("");
-  const [hits, setHits] = useState<Hit[]>([]);
+  const [hits, setHits] = useState<HubItem[]>([]);
+  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
 
   async function run() {
-    const params = new URLSearchParams({ q, kind, company, topic, from });
-    const res = await fetch(`/api/search?${params.toString()}`);
-    const data = (await res.json()) as { items: Hit[] };
-    setHits(data.items);
+    setStatus("loading");
+    try {
+      const items = await readBrowserCatalog();
+      setHits(filterCatalog(items, q, { kind, company, topic, source, from }));
+      setStatus("ready");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
-    <section className="panel grid">
+    <section className="grid">
       <h1>{t.search}</h1>
-      <p className="quiet">Ctrl+K</p>
-      <input className="field" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.searchHint} />
-      <input className="field" value={company} onChange={(e) => setCompany(e.target.value)} placeholder={t.companyHint} />
-      <input className="field" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder={t.topicHint} />
-      <input className="field" type="date" value={from} onChange={(e) => setFrom(e.target.value)} aria-label={t.fromHint} />
-      <select className="field" value={kind} onChange={(e) => setKind(e.target.value)}>
-        <option value="">{t.all}</option>
-        <option value="paper">paper</option>
-        <option value="blog">blog</option>
-        <option value="model">model</option>
-        <option value="tech">tech</option>
-        <option value="job">job</option>
-      </select>
-      <button className="btn main" type="button" onClick={run}>
-        {t.search}
-      </button>
-      {hits.map((hit) => (
-        <article key={hit.id} className="card">
-          <p className="quiet">{hit.kind}</p>
-          <h3>
-            <Link href={`/item/${hit.id}`}>{hit.title}</Link>
-          </h3>
-          <p className="readable">{hit.excerpt}</p>
-        </article>
-      ))}
+      <form className="panel grid" onSubmit={(event) => { event.preventDefault(); void run(); }}>
+        <label className="grid">{t.searchHint}<input className="field" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+        <div className="search-filters">
+          <label>{t.companyHint}<input className="field" value={company} onChange={(e) => setCompany(e.target.value)} /></label>
+          <label>{t.topicHint}<input className="field" value={topic} onChange={(e) => setTopic(e.target.value)} /></label>
+          <label>{t.source}<input className="field" value={source} onChange={(e) => setSource(e.target.value)} /></label>
+          <label>{t.fromHint}<input className="field" type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
+          <label>{t.kind}<select className="field" value={kind} onChange={(e) => setKind(e.target.value)}>
+            <option value="">{t.all}</option>
+            {["paper", "blog", "model", "tech", "job"].map((value) => <option key={value} value={value}>{value}</option>)}
+          </select></label>
+        </div>
+        <button className="btn main" type="submit" disabled={status === "loading"}>{t.search}</button>
+      </form>
+      {status !== "idle" ? <p className="panel" role="status">{status === "loading" ? t.loading : status === "error" ? t.loadError : hits.length ? hits.length + " " + t.items : t.noResults}</p> : null}
+      {hits.map((hit) => <article key={hit.id} className="panel card">
+        <p className="meta">{hit.kind} · {hit.sourceName} · {hit.publishedAt.slice(0, 10)}</p>
+        <h3><Link href={itemHref(hit.id)}>{hit.title}</Link></h3>
+        <p className="readable">{hit.excerpt}</p>
+      </article>)}
     </section>
   );
 }

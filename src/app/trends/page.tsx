@@ -1,7 +1,7 @@
 import { catalogExists, listTrends } from "@/lib/db";
 import { TrendsClient } from "@/components/TrendsClient";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export default function TrendsPage() {
   if (!catalogExists()) return <section className="panel"><p>No catalog yet.</p></section>;

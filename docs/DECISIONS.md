@@ -10,3 +10,6 @@
 - `.npmrc` sets `ignore-scripts=true` because npm still invokes node-gyp for `better-sqlite3` even though the package ships a prebuild and this machine has no Visual Studio toolchain.
 - Radar extraction without an LLM keeps a blog only when a source sentence contains a problem hint.
 - Pixel art from the cyan fantasy kit is replaced with oil-stroke PNGs, keeping the cyan palette, day/night split, and motion rules.
+
+- GitHub Pages builds a static export from main at the /aihub base path. Catalog-backed screens still use the existing SQLite index during build. Search and saved items lazily load the same real catalog snapshot in the browser. A query-based item route avoids thousands of duplicate static pages.
+- Webpack is used for the production build because restricted Windows environments cannot create Turbopack's native dependency junctions. Inter is self-hosted with its license to avoid build-time font network requests. System serif fallbacks preserve Vietnamese text when the requested serif fonts are unavailable.

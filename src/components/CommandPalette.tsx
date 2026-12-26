@@ -1,53 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { filterCatalog, itemHref, readBrowserCatalog } from "@/lib/browser-catalog";
 import { useCopy } from "./Providers";
-
-type Hit = { id: string; title: string; kind: string };
+import type { HubItem } from "@/lib/types";
 
 export function CommandPalette({ onClose }: { onClose: () => void }) {
   const t = useCopy();
   const router = useRouter();
+  const dialog = useRef<HTMLDialogElement>(null);
   const [q, setQ] = useState("");
-  const [hits, setHits] = useState<Hit[]>([]);
-
+  const [items, setItems] = useState<HubItem[]>();
+  const [error, setError] = useState(false);
   useEffect(() => {
-    const handle = setTimeout(async () => {
-      const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
-      const data = (await res.json()) as { items: Hit[] };
-      setHits(data.items ?? []);
-    }, 120);
-    return () => clearTimeout(handle);
-  }, [q]);
-
+    dialog.current?.showModal();
+    let active = true;
+    readBrowserCatalog().then((data) => { if (active) setItems(data); }).catch(() => { if (active) setError(true); });
+    return () => { active = false; };
+  }, []);
+  const hits = items ? filterCatalog(items, q, {}, 12) : [];
   return (
-    <div className="palette" role="dialog" aria-label={t.search}>
-      <input
-        className="field"
-        autoFocus
-        value={q}
-        placeholder={t.searchHint}
-        onChange={(e) => setQ(e.target.value)}
-      />
-      <div className="grid" style={{ marginTop: 10 }}>
-        {hits.map((hit) => (
-          <button
-            key={hit.id}
-            className="btn"
-            type="button"
-            onClick={() => {
-              router.push(`/item/${hit.id}`);
-              onClose();
-            }}
-          >
-            {hit.title}
-          </button>
-        ))}
+    <dialog ref={dialog} className="palette" aria-label={t.search} onCancel={(event) => { event.preventDefault(); onClose(); }}>
+      <input className="field" autoFocus value={q} aria-label={t.searchHint} placeholder={t.searchHint} onChange={(e) => setQ(e.target.value)} />
+      <div className="grid palette-results">
+        {!items ? <p role="status">{error ? t.loadError : t.loading}</p> : !hits.length ? <p role="status">{t.noResults}</p> : null}
+        {hits.map((hit) => <button key={hit.id} className="btn" type="button" onClick={() => { router.push(itemHref(hit.id)); onClose(); }}>{hit.title}</button>)}
       </div>
-      <button className="btn" type="button" onClick={onClose}>
-        Esc
-      </button>
-    </div>
+      <button className="btn" type="button" onClick={onClose}>Esc</button>
+    </dialog>
   );
 }

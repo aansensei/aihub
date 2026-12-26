@@ -1,17 +1,19 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const port = process.env.AIHUB_TEST_PORT ?? "3000";
+const baseURL = "http://127.0.0.1:" + port;
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: false,
   retries: 0,
   use: {
-    baseURL: "http://127.0.0.1:3000",
+    baseURL,
     trace: "off",
     screenshot: "off",
   },
   webServer: {
-    command: "npm run start",
-    url: "http://127.0.0.1:3000",
+    command: "npm run start -- -p " + port,
+    url: baseURL,
     reuseExistingServer: true,
     timeout: 120000,
   },
