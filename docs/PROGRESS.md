@@ -118,3 +118,14 @@ Remaining visual notes, without scores:
 - Related items on a generic OpenAI post stay inside that source.
 
 Screenshots for 1366, 768, and 390, day and night, are in `docs/screenshots/`. Previous home, detail, papers, radar, and digest shots are in `docs/screenshots/before/`. Headless checks found no overflow at 360px, tap targets at least 44px, and text contrast at least 4.5:1. Home shows 4 titles at 1366x860 and 3 at 390x844. Papers shows 6 titles at 1366x860.
+
+## Follow-up UI pass (2026-12-28)
+
+- Mobile dock labels sit in five even cells. The More menu opens under its button with 44px rows.
+- Radar filters sit side by side and the original-article button is above the detail fields.
+- Models shows the comparison block once a model is picked.
+- Sources lists the host name per feed, with compact rows on a phone.
+- Related items hold one slot for the same source when other sources match.
+- Header night, day, and language buttons use the icons in `src/components/Icons.tsx`.
+
+Still open: timeline density on Models, source-less secondary story on Home. The next pass is described in `docs/UI_ROUND2_PROMPT.md`.
