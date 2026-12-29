@@ -31,6 +31,13 @@ describe("copy text", () => {
     expect(cleanRssTail(raw)).toBe("Battery work continues.");
   });
 
+  it("drops a trailing word fragment left by a hard clip", () => {
+    const raw =
+      "A problem in the resolver, authoritative DNS server, or record synchronization system could pro… The post Re-architecting GitHub's DNS appeared first on The GitHub Blog.";
+    expect(cleanRssTail(raw)).toBe("A problem in the resolver, authoritative DNS server, or record synchronization system could…");
+    expect(displaySummary("Re-architecting GitHub's DNS", raw)).not.toMatch(/\bpro\b/);
+  });
+
   it("hides a summary that only repeats the title", () => {
     expect(repeatsTitle("Inside Genebench-Pro", "Inside Genebench-Pro")).toBe(true);
     expect(displaySummary("Inside Genebench-Pro", "Inside Genebench-Pro")).toBe("");

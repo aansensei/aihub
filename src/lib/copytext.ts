@@ -17,8 +17,16 @@ export function cleanRssTail(input: string): string {
     text = text.replace(WP_FOOTER_CUT, "");
   }
   text = text.replace(READ_MORE_WORDS, "");
+  // Feed clips often stop inside the last word, then add an ellipsis.
+  const cutMidWord = /\S(?:…|\.\.\.)\s*$/.test(text);
   text = text.replace(ELLIPSIS_TAIL, "");
-  return text.replace(/\s+/g, " ").trim();
+  text = text.replace(/\s+/g, " ").trim();
+  if (cutMidWord && text) {
+    const lastSpace = text.lastIndexOf(" ");
+    if (lastSpace > 0) text = text.slice(0, lastSpace).trim();
+    if (text) text = `${text}…`;
+  }
+  return text;
 }
 
 function leadingTitleRest(title: string, summary: string): string {

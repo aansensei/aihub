@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { formatUtcDate } from "@/lib/dates";
 import { sameText } from "@/lib/digest";
-import { displaySummary } from "@/lib/copytext";
+import { cleanRssTail, displaySummary } from "@/lib/copytext";
 import type { RadarCluster, RadarItem } from "@/lib/types";
 import { useCopy, usePrefs } from "./Providers";
 
@@ -22,21 +22,32 @@ function moveLabel(card: RadarItem, t: ReturnType<typeof useCopy>) {
 }
 
 function supported(value: string, card: RadarItem) {
-  return Boolean(value && value !== "unknown" && !sameText(value, card.quote) && !sameText(value, card.problem));
+  return Boolean(
+    value &&
+      value !== "unknown" &&
+      !sameText(value, cleanRssTail(card.quote)) &&
+      !sameText(value, cleanRssTail(card.problem)),
+  );
 }
 
 function quoteOnce(card: RadarCardView) {
   if (!card.quote) return "";
-  if (sameText(card.quote, card.problem) || sameText(card.quote, card.title) || sameText(card.quote, card.whyPain)) return "";
-  return card.quote;
+  const quote = cleanRssTail(card.quote);
+  if (!quote) return "";
+  if (sameText(quote, cleanRssTail(card.problem)) || sameText(quote, card.title) || sameText(quote, cleanRssTail(card.whyPain))) return "";
+  return quote;
+}
+
+function shownField(value: string) {
+  return value === "unknown" ? value : cleanRssTail(value) || value;
 }
 
 function RadarFields({ card }: { card: RadarItem }) {
   const t = useCopy();
   const fields = [
-    [t.relatedPassage, card.whyPain],
-    [t.tried, card.tried],
-    [t.missing, card.missing],
+    [t.relatedPassage, shownField(card.whyPain)],
+    [t.tried, shownField(card.tried)],
+    [t.missing, shownField(card.missing)],
   ].filter(([, value]) => supported(value, card));
   const absent = [t.relatedPassage, t.tried, t.missing].filter((name) => !fields.some(([label]) => label === name));
   return (

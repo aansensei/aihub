@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { itemHref } from "@/lib/browser-catalog";
-import { displaySummary } from "@/lib/copytext";
+import { cleanRssTail, displaySummary } from "@/lib/copytext";
 import { formatUtcDate } from "@/lib/dates";
 import { sameText, type DigestRadarCard } from "@/lib/digest";
 import type { HubItem } from "@/lib/types";
@@ -64,7 +64,7 @@ export function DigestClient({
         {radar.length === 0 ? <p className="quiet">{t.digestRadarEmpty}</p> : null}
         {radar.map((card) => {
           const problem = displaySummary(card.title, card.problem, 240);
-          const quote = card.quote && !sameText(card.quote, card.problem) && !sameText(card.quote, card.title) ? card.quote : "";
+          const quote = card.quote && !sameText(card.quote, card.problem) && !sameText(card.quote, card.title) ? cleanRssTail(card.quote) : "";
           return (
             <article key={card.id} className="radar-case">
               <p className="radar-company">{card.company}</p>

@@ -108,7 +108,7 @@ Digest radar currently shows one Cloudflare card because only that non-hiring ca
 
 AanSensei chose Direction A. The home page is an editorial front: short sky band with the full island, paper column, one lead, two secondary stories, then thin rows. Detail uses the same column, an original-article action, and three related items from the catalog. Papers, Radar, digest, and the other screens share the news row, save icon, and paper surface. Constellation and per-article cards are gone.
 
-RSS trailers and title-echo summaries are cleaned in one helper with tests. Existing `data/` files were not edited.
+RSS trailers, title-echo summaries, and mid-word clip fragments are cleaned in one helper with tests. Existing `data/` files were not edited.
 
 Remaining visual notes, without scores:
 - Netflix's secondary story stays silent because the source excerpt only repeats the title.
