@@ -44,7 +44,7 @@ try {
     await page.locator("main article h3 a").first().click();
     await page.locator("main article h1").waitFor();
     if (!page.url().startsWith(base + "item/")) throw new Error("Item link lacks project path");
-    await page.locator("main article button").first().click();
+    await page.locator("main article button.save").click();
     await page.goto(base + "saved/");
     await page.locator("main article").first().waitFor();
     await page.goto(base + "item/?id=missing-item");

@@ -7,18 +7,22 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCopy, usePrefs } from "./Providers";
 import { CommandPalette } from "./CommandPalette";
+import { Scene } from "./Scene";
 
-const LINKS = [
+const MAIN = [
   ["/", "today"],
   ["/radar", "radar"],
-  ["/models", "models"],
   ["/papers", "papers"],
+  ["/digest", "digest"],
+] as const;
+
+const MORE = [
+  ["/models", "models"],
   ["/tech", "tech"],
   ["/trends", "trends"],
   ["/search", "search"],
   ["/sources", "sources"],
   ["/saved", "saved"],
-  ["/digest", "digest"],
 ] as const;
 
 const MOBILE_MAIN = [
@@ -28,7 +32,14 @@ const MOBILE_MAIN = [
   ["/search", "search"],
 ] as const;
 
-const MOBILE_MORE = LINKS.filter(([href]) => !MOBILE_MAIN.some(([main]) => main === href));
+const MOBILE_MORE = [
+  ["/digest", "digest"],
+  ["/models", "models"],
+  ["/tech", "tech"],
+  ["/trends", "trends"],
+  ["/sources", "sources"],
+  ["/saved", "saved"],
+] as const;
 
 function current(path: string, href: string) {
   return path.replace(/\/$/, "") === href.replace(/\/$/, "") ? "page" : undefined;
@@ -40,8 +51,18 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const { lang, setLang } = usePrefs();
   const [open, setOpen] = useState(false);
   const [more, setMore] = useState(false);
+  const [night, setNight] = useState(false);
+  const [narrow, setNarrow] = useState(false);
 
   useEffect(() => {
+    const sync = () => {
+      setNight(document.documentElement.dataset.sky === "night");
+      setNarrow(window.innerWidth <= 820);
+    };
+    sync();
+    const skyWatch = new MutationObserver(sync);
+    skyWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-sky"] });
+    window.addEventListener("resize", sync);
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -53,7 +74,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      skyWatch.disconnect();
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", sync);
+    };
   }, []);
 
   function turnSky() {
@@ -61,15 +86,21 @@ export function Shell({ children }: { children: React.ReactNode }) {
     const apply = () => {
       document.documentElement.dataset.sky = next;
       localStorage.setItem("sky", next);
+      setNight(next === "night");
     };
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduced && document.startViewTransition) document.startViewTransition(apply);
     else apply();
   }
 
+  const extra = narrow ? MOBILE_MORE : MORE;
+
   return (
     <>
-      <header className="top">
+      <a className="skip" href="#main-content">
+        {t.skip}
+      </a>
+      <header className="mast">
         <Link className="brand" href="/">
           <Image className="brand-mark" src={basePath + "/favicon.svg"} alt="" width={44} height={44} unoptimized />
           <span className="brand-text">
@@ -78,41 +109,42 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </span>
         </Link>
         <nav className="pages" aria-label="Primary">
-          {LINKS.map(([href, key]) => (
-            <Link key={href} href={href} aria-current={current(path, href)}>
+          {MAIN.map(([href, key]) => (
+            <Link key={href} href={href} aria-current={current(path, href)} onClick={() => setMore(false)}>
               {t[key]}
             </Link>
           ))}
+          <button className="more-link" type="button" aria-expanded={more} onClick={() => setMore((value) => !value)}>
+            {t.moreNav}
+          </button>
         </nav>
-        <div className="meta">
-          <button className="btn" type="button" onClick={() => setOpen(true)}>
-            Ctrl+K
+        <div className="tools">
+          <button className="tool" type="button" onClick={turnSky}>
+            {night ? t.day : t.night}
           </button>
-          <button className="btn" type="button" onClick={() => setLang(lang === "vi" ? "en" : "vi")}>
+          <button className="tool" type="button" onClick={() => setLang(lang === "vi" ? "en" : "vi")}>
             {t.lang}
-          </button>
-          <button className="btn" type="button" onClick={turnSky} aria-label={t.night}>
-            {t.night}/{t.day}
           </button>
         </div>
       </header>
-      <main id="main-content">{children}</main>
+      <Scene />
       {more ? (
-        <nav className="more-sheet panel" aria-label={t.moreNav}>
-          {MOBILE_MORE.map(([href, key]) => (
-            <Link key={href} className="btn" href={href} aria-current={current(path, href)} onClick={() => setMore(false)}>
+        <nav className="more-sheet" aria-label={t.moreNav}>
+          {extra.map(([href, key]) => (
+            <Link key={href} href={href} aria-current={current(path, href)} onClick={() => setMore(false)}>
               {t[key]}
             </Link>
           ))}
         </nav>
       ) : null}
-      <nav className="mobile-nav panel" aria-label="Mobile">
+      <main id="main-content">{children}</main>
+      <nav className="dock" aria-label="Mobile">
         {MOBILE_MAIN.map(([href, key]) => (
-          <Link key={href} className="btn" href={href} aria-label={t[key]} aria-current={current(path, href)}>
+          <Link key={href} href={href} aria-label={t[key]} aria-current={current(path, href)} onClick={() => setMore(false)}>
             {t[key]}
           </Link>
         ))}
-        <button className="btn" type="button" aria-expanded={more} onClick={() => setMore((value) => !value)}>
+        <button type="button" aria-expanded={more} onClick={() => setMore((value) => !value)}>
           {t.moreNav}
         </button>
       </nav>

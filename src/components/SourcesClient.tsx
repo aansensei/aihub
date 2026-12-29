@@ -7,24 +7,20 @@ import { useCopy, usePrefs } from "./Providers";
 export function SourcesClient({
   sources,
   generatedAt,
-  tokensUsed,
-  tokenCap,
 }: {
   sources: SourceStatus[];
   generatedAt?: string;
-  tokensUsed?: number;
-  tokenCap?: number;
 }) {
   const t = useCopy();
   const { lang } = usePrefs();
   return (
-    <section className="grid">
-      <h1>{t.sources}</h1>
+    <section>
+      <h1 className="page-name">{t.sources}</h1>
       <p className="quiet">{t.sourcesLead}</p>
       <p className="quiet">
-        {t.lastCatalog} {generatedAt ? formatUtcDateTime(generatedAt, lang) : t.unknown} · {t.tokens} {tokensUsed ?? 0}/{tokenCap ?? 0}
+        {t.lastCatalog} {generatedAt ? formatUtcDateTime(generatedAt, lang) : t.unknown}
       </p>
-      <div className="panel source-table">
+      <div className="source-table">
         <table>
           <thead>
             <tr>

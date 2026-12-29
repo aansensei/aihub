@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi" data-sky="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI HUB · Hướng A · Trang chủ</title>
+  <link rel="icon" href="../../../public/favicon.svg">
+  <link rel="stylesheet" href="mockup.css">
+  <script>
+    try {
+      var sky = new URLSearchParams(location.search).get("sky");
+      if (sky === "night" || sky === "day") document.documentElement.dataset.sky = sky;
+    } catch (e) {}
+  </script>
+</head>
+<body class="dir-a page-home">
+  <header class="mast">
+    <a class="brand" href="a-home.html">
+      <img src="../../../public/favicon.svg" alt="">
+      <span><strong>AI HUB</strong><span>Đài Quan Sát</span></span>
+    </a>
+    <nav class="pages" aria-label="Chính">
+      <a href="a-home.html" aria-current="page">Hôm nay</a>
+      <a href="#radar">Radar</a>
+      <a href="#paper">Paper</a>
+      <a href="#digest">Bản tin</a>
+      <a href="#more">Thêm</a>
+    </nav>
+    <div class="tools">
+      <button class="tool" type="button" data-sky-button>Đêm</button>
+      <button class="tool" type="button">English</button>
+    </div>
+  </header>
+
+  <div class="scene" aria-hidden="true">
+    <img class="sun if-day" src="../../../public/art/sun.png" alt="">
+    <img class="moon if-night" src="../../../public/art/moon.png" alt="">
+    <i class="isle"></i>
+    <i class="obs"></i>
+    <i class="resident"></i>
+    <i class="clouds"></i>
+  </div>
+
+  <main>
+    <div class="dateline">
+      <p class="page-name">Hôm nay</p>
+      <p class="when">Thứ Hai, 28 tháng 12, 2026</p>
+    </div>
+
+    <article class="lead">
+      <p class="kicker">GitHub Blog · 28 thg 12, 2026 · <span class="lamp">mới</span></p>
+      <h1 class="hed"><a href="a-detail.html">Re-architecting GitHub’s DNS: Building a simpler, more resilient stack</a></h1>
+      <p class="deck">When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward.</p>
+    </article>
+
+    <div class="pair">
+      <article>
+        <p class="kicker">Meta Engineering · 28 thg 12, 2026</p>
+        <h2 class="hed"><a href="a-detail.html">Astryx: Building a Design System With the Community</a></h2>
+        <p class="deck">In June 2026, we open-sourced Astryx, a design system built from eight years of lessons learned from our own internal usage at Meta.</p>
+      </article>
+      <article>
+        <p class="kicker">Netflix Tech · 28 thg 12, 2026</p>
+        <h2 class="hed"><a href="a-detail.html">From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog</a></h2>
+      </article>
+    </div>
+
+    <section class="wire">
+      <h2>Tin khác</h2>
+      <article class="row">
+        <p class="when">Google AI Blog<br>28 thg 12</p>
+        <div>
+          <h3 class="hed"><a href="a-detail.html">6 ways to stick to your 2027 resolutions with Search</a></h3>
+          <p class="deck">See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.</p>
+        </div>
+        <button class="save" type="button" aria-label="Lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg></button>
+      </article>
+      <article class="row">
+        <p class="when">Google DeepMind<br>27 thg 12</p>
+        <div>
+          <h3 class="hed"><a href="a-detail.html">Dedicated cryptanalysis safeguards for Gemini</a></h3>
+        </div>
+        <button class="save" type="button" aria-label="Lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg></button>
+      </article>
+      <article class="row">
+        <p class="when">Cloudflare<br>23 thg 12</p>
+        <div>
+          <h3 class="hed"><a href="a-detail.html">Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation</a></h3>
+          <p class="deck">Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale.</p>
+        </div>
+        <button class="save" type="button" aria-label="Lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg></button>
+      </article>
+      <article class="row">
+        <p class="when">Dropbox Tech<br>23 thg 12</p>
+        <div>
+          <h3 class="hed"><a href="a-detail.html">Shaping how AI tools save files: Building the MCP upload standard with Claude</a></h3>
+          <p class="deck">How Dropbox helped shape a draft standard for saving files from AI apps, put it to work with Claude, and proposed a way to make large uploads more reliable.</p>
+        </div>
+        <button class="save" type="button" aria-label="Lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg></button>
+      </article>
+      <article class="row">
+        <p class="when">OpenAI<br>23 thg 12</p>
+        <div>
+          <h3 class="hed"><a href="a-detail.html">A Sonnet for Another Machine</a></h3>
+          <p class="deck">OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.</p>
+        </div>
+        <button class="save" type="button" aria-label="Lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg></button>
+      </article>
+    </section>
+
+    <nav class="topics" aria-label="Chủ đề">
+      <button class="topic" type="button">agents</button>
+      <button class="topic" type="button">systems</button>
+      <button class="topic" type="button">vision</button>
+      <button class="topic" type="button">reasoning</button>
+      <button class="topic" type="button">retrieval</button>
+    </nav>
+  </main>
+
+  <nav class="dock" aria-label="Điện thoại">
+    <a href="a-home.html" aria-current="page">Hôm nay</a>
+    <a href="#radar">Radar</a>
+    <a href="#paper">Paper</a>
+    <a href="#search">Tìm</a>
+    <button type="button">Thêm</button>
+  </nav>
+
+  <script>
+    document.querySelector("[data-sky-button]").addEventListener("click", function () {
+      var next = document.documentElement.dataset.sky === "night" ? "day" : "night";
+      document.documentElement.dataset.sky = next;
+      this.textContent = next === "night" ? "Ngày" : "Đêm";
+    });
+    if (document.documentElement.dataset.sky === "night") {
+      document.querySelector("[data-sky-button]").textContent = "Ngày";
+    }
+  </script>
+</body>
+</html>

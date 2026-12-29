@@ -1,6 +1,7 @@
 import Parser from "rss-parser";
 import { fetchText } from "./http";
-import { clip, firstSentence, stripHtml } from "../lib/sanitize";
+import { cleanRssTail } from "../lib/copytext";
+import { clip, firstSentence } from "../lib/sanitize";
 import { itemId } from "../lib/hash";
 import { inferTopics } from "./topics";
 import type { HubItem } from "../lib/types";
@@ -34,7 +35,7 @@ export async function readFeed(source: FeedSource): Promise<HubItem[]> {
       const url = entry.url;
       const title = entry.title?.trim();
       if (!url || !title) return [];
-      const body = stripHtml(entry.content_text || entry.summary || title);
+      const body = cleanRssTail(entry.content_text || entry.summary || title);
       return [makeBlogItem(source, title, url, toIso(entry.date_published), body)];
     });
   }
@@ -46,7 +47,7 @@ export async function readFeed(source: FeedSource): Promise<HubItem[]> {
     const title = entry.title?.trim();
     if (!url || !title) return [];
     // Full content is longer than the snippet, so Radar can quote more than a lead.
-    const body = stripHtml(entry.content || entry.contentSnippet || entry.summary || title);
+    const body = cleanRssTail(entry.content || entry.contentSnippet || entry.summary || title);
     return [makeBlogItem(source, title, url, toIso(entry.isoDate || entry.pubDate), body)];
   });
 }

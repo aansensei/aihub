@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { Providers } from "@/components/Providers";
-import { Scene } from "@/components/Scene";
 import { Shell } from "@/components/Shell";
 import "./globals.css";
 import { basePath } from "@/lib/browser-catalog";
-
 
 export const metadata: Metadata = {
   title: "AI HUB: The Observatory",
@@ -39,7 +37,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Providers>
-          <Scene />
           <Shell>{children}</Shell>
         </Providers>
       </body>

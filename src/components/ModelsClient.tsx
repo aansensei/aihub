@@ -41,9 +41,9 @@ export function ModelsClient({ models }: { models: ModelRecord[] }) {
   const price = (model: ModelRecord) => `${model.priceIn ?? t.unknown} / ${model.priceOut ?? t.unknown}`;
 
   return (
-    <section className="grid">
-      <h1>{t.models}</h1>
-      <div className="panel model-stage grid">
+    <section>
+      <h1 className="page-name">{t.models}</h1>
+      <div className="model-stage">
         <div className="model-toolbar">
           <div>
             <p className="page-head"><span className="count-inline">{models.length}</span> <span className="quiet">{t.modelCount}</span></p>
@@ -94,9 +94,9 @@ export function ModelsClient({ models }: { models: ModelRecord[] }) {
           {groups.map(([day, rows]) => <section key={day} className="timeline-day">
             <h2 className="timeline-date">{formatUtcDate(`${day}T00:00:00.000Z`, lang)}</h2>
             <div className="timeline-cards">
-              {rows.map((model) => <article key={model.id} className={`panel card model-card${picked.includes(model.id) ? " picked" : ""}`}>
+              {rows.map((model) => <article key={model.id} className={`model-card${picked.includes(model.id) ? " picked" : ""}`}>
                 <div className="meta">{model.vendor} · {model.sourceId}</div>
-                <h2>{model.name}</h2>
+                <h2 className="hed">{model.name}</h2>
                 <p className="quiet">{model.kind}</p>
                 <dl>
                   <div><dt>{t.context}</dt><dd>{model.contextTokens?.toLocaleString(lang) ?? t.unknown}</dd></div>
@@ -114,8 +114,8 @@ export function ModelsClient({ models }: { models: ModelRecord[] }) {
           </section>)}
         </div>
       </div>
-      <section id="comparison" className="panel grid compare-table">
-        <div className="model-toolbar"><h2>{t.compare}</h2><span aria-live="polite">{picked.length}/4</span>{picked.length ? <button type="button" className="btn" onClick={() => setPicked([])}>{t.clear}</button> : null}</div>
+      <section id="comparison" className="compare-table">
+        <div className="model-toolbar"><h2 className="section-label">{t.compare}</h2><span aria-live="polite">{picked.length}/4</span>{picked.length ? <button type="button" className="btn" onClick={() => setPicked([])}>{t.clear}</button> : null}</div>
         {compared.length >= 2 ? (
           <table><thead><tr><th scope="col">{t.models}</th>{compared.map((model) => <th scope="col" key={model.id}>{model.name}</th>)}</tr></thead>
             <tbody>{[

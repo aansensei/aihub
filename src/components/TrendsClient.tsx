@@ -26,8 +26,8 @@ export function TrendsClient({
   const previousThin = !previousWeek || previous.length === 0 || previousTotal < currentTotal * 0.6;
   const max = Math.max(1, ...rows.map((row) => row.count), ...previous.map((row) => row.count));
   return (
-    <section className="panel grid">
-      <h1>{t.trends}</h1>
+    <section>
+      <h1 className="page-name">{t.trends}</h1>
       <p className="quiet">
         {weekLabel}
         {previousLabel ? ` · ${t.lastWeek} ${previousLabel}` : ""}. {t.trendsLead}
@@ -39,15 +39,13 @@ export function TrendsClient({
         const delta = missing ? 0 : row.count - before;
         const word = missing ? t.missingPrev : delta > 0 ? t.rose : delta < 0 ? t.fell : t.unchanged;
         return (
-          <div className="trend-row trend-row-delta" key={`${row.topic}-${row.week}`}>
+          <div className="trend-row" key={`${row.topic}-${row.week}`}>
             <span>{row.topic}</span>
             <div className="bar" aria-hidden="true">
               <i style={{ width: `${(row.count / max) * 100}%` }} />
             </div>
             <span>{row.count}</span>
-            <span className="quiet">
-              {missing ? "" : `${word} ${Math.abs(delta)}`}
-            </span>
+            <span className="quiet">{missing ? "" : `${word} ${Math.abs(delta)}`}</span>
           </div>
         );
       })}

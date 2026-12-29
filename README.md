@@ -6,7 +6,7 @@ The UI defaults to Vietnamese, with an English toggle. Original titles and Engli
 
 ## What is inside
 
-- **Today:** the largest finding, items new since the last visit, and five reads with reasons.
+- **Today:** an editorial front page with one lead story, two secondary stories, and thinner news rows.
 - **Problem Radar:** company problems with quotes that must appear in the source.
 - **Models:** a draggable timeline and side-by-side compare for 2 to 4 models.
 - **Papers:** arXiv by topic, with three-layer summaries when an LLM key is set.

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi" data-sky="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astryx · Hướng A · Chi tiết</title>
+  <link rel="icon" href="../../../public/favicon.svg">
+  <link rel="stylesheet" href="mockup.css">
+  <script>
+    try {
+      var sky = new URLSearchParams(location.search).get("sky");
+      if (sky === "night" || sky === "day") document.documentElement.dataset.sky = sky;
+    } catch (e) {}
+  </script>
+</head>
+<body class="dir-a page-detail">
+  <header class="mast">
+    <a class="brand" href="a-home.html">
+      <img src="../../../public/favicon.svg" alt="">
+      <span><strong>AI HUB</strong><span>Đài Quan Sát</span></span>
+    </a>
+    <nav class="pages" aria-label="Chính">
+      <a href="a-home.html">Hôm nay</a>
+      <a href="#radar">Radar</a>
+      <a href="#paper">Paper</a>
+      <a href="#digest">Bản tin</a>
+      <a href="#more">Thêm</a>
+    </nav>
+    <div class="tools">
+      <button class="tool" type="button" data-sky-button>Đêm</button>
+      <button class="tool" type="button">English</button>
+    </div>
+  </header>
+
+  <div class="scene" aria-hidden="true">
+    <img class="sun if-day" src="../../../public/art/sun.png" alt="">
+    <img class="moon if-night" src="../../../public/art/moon.png" alt="">
+    <i class="isle"></i>
+    <i class="obs"></i>
+    <i class="resident"></i>
+    <i class="clouds"></i>
+  </div>
+
+  <main class="detail">
+    <p><a class="back" href="a-home.html">Quay lại Hôm nay</a></p>
+    <p class="kicker">Meta Engineering · 28 thg 12, 2026 · agents</p>
+    <h1 class="hed">Astryx: Building a Design System With the Community</h1>
+    <p class="body">In June 2026, we open-sourced Astryx, a design system built from eight years of lessons learned from our own internal usage at Meta. Astryx rebuilds that foundation for customization, open contribution, and interfaces created by both people and AI agents.</p>
+    <div class="actions">
+      <a class="origin" href="https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/">Đọc bài gốc</a>
+      <button class="save" type="button" aria-label="Lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg></button>
+    </div>
+    <section class="related">
+      <h2>Bài liên quan</h2>
+      <a href="a-detail.html">
+        <p class="kicker">Dropbox Tech · 23 thg 12, 2026</p>
+        <p class="hed">Shaping how AI tools save files: Building the MCP upload standard with Claude</p>
+      </a>
+      <a href="a-detail.html">
+        <p class="kicker">OpenAI · 23 thg 12, 2026</p>
+        <p class="hed">A Sonnet for Another Machine</p>
+      </a>
+      <a href="a-detail.html">
+        <p class="kicker">Google DeepMind · 22 thg 12, 2026</p>
+        <p class="hed">Bringing real-time security oversight to AI agents</p>
+      </a>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="Điện thoại">
+    <a href="a-home.html" aria-current="page">Hôm nay</a>
+    <a href="#radar">Radar</a>
+    <a href="#paper">Paper</a>
+    <a href="#search">Tìm</a>
+    <button type="button">Thêm</button>
+  </nav>
+
+  <script>
+    document.querySelector("[data-sky-button]").addEventListener("click", function () {
+      var next = document.documentElement.dataset.sky === "night" ? "day" : "night";
+      document.documentElement.dataset.sky = next;
+      this.textContent = next === "night" ? "Ngày" : "Đêm";
+    });
+    if (document.documentElement.dataset.sky === "night") {
+      document.querySelector("[data-sky-button]").textContent = "Ngày";
+    }
+  </script>
+</body>
+</html>

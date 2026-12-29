@@ -33,6 +33,8 @@ test("main screens render without console errors", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("link[rel='icon'][href='/favicon.svg']")).toHaveCount(1);
   await expect(page.locator(".brand-mark")).toBeVisible();
+  await expect(page.locator("main .lead h1")).toBeVisible();
+  await expect(page.getByText("Chưa có tóm tắt AI")).toHaveCount(0);
   await page.keyboard.press("Control+K");
   await expect(page.getByRole("dialog")).toBeVisible();
   expect(errors, errors.join("\n")).toEqual([]);
@@ -50,7 +52,7 @@ test("saved stays lightweight and search opens a real item", async ({ page }) =>
   await expect(page.locator("main article").first()).toBeVisible();
   await page.locator("main article h3 a").first().click();
   await expect(page.locator("main article h1")).toBeVisible();
-  await page.locator("main article button").first().click();
+  await page.locator("main article button.save").click();
   await page.goto("/saved");
   await expect(page.locator("main article").first()).toBeVisible();
 });
@@ -68,6 +70,15 @@ test("model actions and comparison fit the viewport", async ({ page }) => {
   await cards.nth(1).getByRole("button").click();
   await expect(page.locator("#comparison table")).toBeVisible();
   await page.goto("/radar");
-  await expect(page.locator(".radar-feature blockquote")).toBeVisible();
+  await expect(page.locator(".radar-feature h2")).toBeVisible();
   await expect(page.locator(".radar-feature a[href^='http']")).toBeVisible();
+});
+
+test("home does not repeat a title and stays within the viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  const titles = await page.locator("main .hed").allTextContents();
+  expect(new Set(titles).size).toBe(titles.length);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+  expect(overflow).toBeFalsy();
 });

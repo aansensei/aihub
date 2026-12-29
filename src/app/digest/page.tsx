@@ -5,7 +5,7 @@ import { buildDigest } from "@/lib/digest";
 export const dynamic = "force-static";
 
 export default function DigestPage() {
-  if (!catalogExists()) return <section className="panel"><p>No catalog yet.</p></section>;
+  if (!catalogExists()) return <p>No catalog yet.</p>;
   const catalog = loadCatalogFile();
   const meta = getMeta();
   const pack = buildDigest(listRadar(), catalog?.items ?? [], meta?.generatedAt ?? catalog?.meta.generatedAt ?? "2026-12-25T00:00:00.000Z");

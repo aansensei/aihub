@@ -103,3 +103,17 @@ Digest radar currently shows one Cloudflare card because only that non-hiring ca
 - Ingest schedule is 06:00 and 18:00 UTC (13:00 and 01:00 Vietnam time), plus workflow_dispatch.
 - Pages keeps the push trigger for ordinary main commits and uses `workflow_run` after ingest, because `GITHUB_TOKEN` pushes do not start push workflows.
 - Collection still runs only in GitHub Actions. Local ingest was not run.
+
+## Direction A reading layout (2026-12-28)
+
+AanSensei chose Direction A. The home page is an editorial front: short sky band with the full island, paper column, one lead, two secondary stories, then thin rows. Detail uses the same column, an original-article action, and three related items from the catalog. Papers, Radar, digest, and the other screens share the news row, save icon, and paper surface. Constellation and per-article cards are gone.
+
+RSS trailers and title-echo summaries are cleaned in one helper with tests. Existing `data/` files were not edited.
+
+Remaining visual notes, without scores:
+- Catalog dates currently end on 26 Dec 2026, so the front page cannot show a 28 Dec lead.
+- Digest Radar is empty because no non-hiring card falls inside the catalog's last seven days.
+- Model comparison still uses a horizontal timeline, which is denser than the news rows.
+- Source URLs wrap on a narrow phone.
+
+Screenshots for 1366, 768, and 390, day and night, are in `docs/screenshots/`. Previous home, detail, papers, radar, and digest shots are in `docs/screenshots/before/`.

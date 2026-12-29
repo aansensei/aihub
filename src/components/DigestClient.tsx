@@ -1,8 +1,12 @@
 "use client";
 
+import Link from "next/link";
+import { itemHref } from "@/lib/browser-catalog";
+import { displaySummary } from "@/lib/copytext";
 import { formatUtcDate } from "@/lib/dates";
 import { sameText, type DigestRadarCard } from "@/lib/digest";
 import type { HubItem } from "@/lib/types";
+import { NewsRow } from "./NewsItem";
 import { useCopy, usePrefs } from "./Providers";
 
 export function DigestClient({
@@ -42,10 +46,10 @@ export function DigestClient({
   }
 
   return (
-    <section className="grid">
+    <section>
       <div className="digest-head">
         <div>
-          <h1>{t.digest}</h1>
+          <h1 className="page-name">{t.digest}</h1>
           <p className="quiet">{range}</p>
           <p className="quiet">{t.digestLead}</p>
         </div>
@@ -55,49 +59,29 @@ export function DigestClient({
           </button>
         </div>
       </div>
-      <section className="panel grid">
-        <h2>{t.radar}</h2>
+      <section>
+        <h2 className="section-label">{t.radar}</h2>
         {radar.length === 0 ? <p className="quiet">{t.digestRadarEmpty}</p> : null}
-        {radar.map((card) => (
-          <article key={card.id} className="card digest-card">
-            <p className="radar-company">{card.company}</p>
-            <h3>
-              <a href={card.url} target="_blank" rel="noreferrer">
-                {card.title}
-              </a>
-            </h3>
-            {sameText(card.problem, card.title) ? null : <p className="readable">{card.problem}</p>}
-            {sameText(card.quote, card.problem) || sameText(card.quote, card.title) ? null : (
-              <blockquote className="readable">“{card.quote}”</blockquote>
-            )}
-            <div className="meta">
-              {card.publishedAt ? <span>{formatUtcDate(card.publishedAt, lang)}</span> : null}
-              <a className="btn" href={card.url} target="_blank" rel="noreferrer">
-                {t.source}
-              </a>
-            </div>
-          </article>
-        ))}
+        {radar.map((card) => {
+          const problem = displaySummary(card.title, card.problem, 240);
+          const quote = card.quote && !sameText(card.quote, card.problem) && !sameText(card.quote, card.title) ? card.quote : "";
+          return (
+            <article key={card.id} className="radar-case">
+              <p className="radar-company">{card.company}</p>
+              <h3 className="hed">
+                <Link href={itemHref(card.itemId)}>{card.title}</Link>
+              </h3>
+              {problem ? <p className="deck">{problem}</p> : null}
+              {quote ? <blockquote className="readable">{quote}</blockquote> : null}
+              <p className="kicker">{card.publishedAt ? formatUtcDate(card.publishedAt, lang) : null}</p>
+            </article>
+          );
+        })}
       </section>
-      <section className="panel grid">
-        <h2>{t.worth}</h2>
+      <section>
+        <h2 className="section-label">{t.worth}</h2>
         {items.map((item) => (
-          <article key={item.id} className="card digest-card">
-            <p className="quiet">
-              {item.sourceName} · {formatUtcDate(item.publishedAt, lang)}
-            </p>
-            <h3>
-              <a href={item.url} target="_blank" rel="noreferrer">
-                {item.title}
-              </a>
-            </h3>
-            <p className="readable">{item.excerpt}</p>
-            <div className="meta">
-              <a className="btn" href={item.url} target="_blank" rel="noreferrer">
-                {t.source}
-              </a>
-            </div>
-          </article>
+          <NewsRow key={item.id} item={item} />
         ))}
       </section>
     </section>

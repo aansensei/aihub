@@ -1,0 +1,82 @@
+import { describe, expect, it } from "vitest";
+import { cleanRssTail, displayBody, displaySummary, repeatsTitle } from "../src/lib/copytext";
+import { pickFrontPage, pickRelated } from "../src/lib/front";
+import type { HubItem } from "../src/lib/types";
+
+function item(partial: Partial<HubItem> & Pick<HubItem, "id" | "title">): HubItem {
+  return {
+    kind: "blog",
+    sourceId: "blog",
+    sourceName: "Blog",
+    url: `https://example.com/${partial.id}`,
+    publishedAt: "2026-12-23T00:00:00.000Z",
+    topics: ["systems"],
+    excerpt: partial.excerpt ?? partial.title,
+    body: partial.body ?? partial.title,
+    lang: "en",
+    ...partial,
+  };
+}
+
+describe("copy text", () => {
+  it("strips WordPress and Read More trailers", () => {
+    const raw =
+      "We plan to keep systems secure. We plan [...] Read More... The post Accelerating Meta's Migration appeared first on Engineering at Meta.";
+    expect(cleanRssTail(raw)).toBe("We plan to keep systems secure. We plan");
+    expect(cleanRssTail(raw)).not.toMatch(/Read More|appeared first/i);
+  });
+
+  it("strips a truncated footer left by excerpt clipping", () => {
+    const raw = "Battery work continues. The post Battery Life Engineering for AI Glasses appeared first on Engineering at…";
+    expect(cleanRssTail(raw)).toBe("Battery work continues.");
+  });
+
+  it("hides a summary that only repeats the title", () => {
+    expect(repeatsTitle("Inside Genebench-Pro", "Inside Genebench-Pro")).toBe(true);
+    expect(displaySummary("Inside Genebench-Pro", "Inside Genebench-Pro")).toBe("");
+    expect(displaySummary("A Sonnet for Another Machine", "A Sonnet for Another Machine.")).toBe("");
+  });
+
+  it("keeps a real sentence and drops a leading title echo", () => {
+    const title = "From Nine Hours to One";
+    const summary = "From Nine Hours to One. Netflix cut catalog training from nine hours to one.";
+    expect(displaySummary(title, summary)).toBe("Netflix cut catalog training from nine hours to one.");
+  });
+
+  it("stays silent for a category label", () => {
+    expect(displaySummary("Transforming raw NMR spectra into precise molecular structures", "General Science")).toBe("");
+  });
+
+  it("returns source body on the detail page without inventing text", () => {
+    const title = "Serving notes";
+    expect(displayBody(title, "GPU serving still hits a latency bottleneck at peak traffic.")).toContain("latency bottleneck");
+    expect(displayBody(title, title)).toBe("");
+  });
+});
+
+describe("front page picks", () => {
+  it("never repeats an item and prefers blogs", () => {
+    const rows = [
+      item({ id: "p1", kind: "paper", title: "Paper", publishedAt: "2026-12-24T00:00:00.000Z" }),
+      item({ id: "b1", title: "Blog one", publishedAt: "2026-12-23T00:00:00.000Z" }),
+      item({ id: "b1", title: "Blog one duplicate", publishedAt: "2026-12-23T00:00:00.000Z" }),
+      item({ id: "b2", title: "Blog two", publishedAt: "2026-12-22T00:00:00.000Z" }),
+    ];
+    const picked = pickFrontPage(rows, 3);
+    expect(picked.map((row) => row.id)).toEqual(["b1", "b2", "p1"]);
+  });
+
+  it("returns three related items and skips the current one", () => {
+    const current = item({ id: "a", title: "A", topics: ["agents"], sourceId: "meta" });
+    const catalog = [
+      current,
+      item({ id: "b", title: "B", topics: ["agents"], sourceId: "meta" }),
+      item({ id: "c", title: "C", topics: ["agents"] }),
+      item({ id: "d", title: "D", topics: ["vision"] }),
+      item({ id: "e", title: "E", topics: ["agents"] }),
+    ];
+    const related = pickRelated(current, catalog, 3);
+    expect(related).toHaveLength(3);
+    expect(related.some((row) => row.id === "a")).toBe(false);
+  });
+});

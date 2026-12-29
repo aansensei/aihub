@@ -2,10 +2,10 @@
 
 import { useMemo, useState } from "react";
 import type { HubItem } from "@/lib/types";
-import { ItemCard } from "./ItemCard";
+import { NewsRow } from "./NewsItem";
 import { useCopy } from "./Providers";
 
-const PAGE = 20;
+const PAGE = 24;
 
 export function PapersClient({ items, total }: { items: HubItem[]; total?: number }) {
   const t = useCopy();
@@ -14,17 +14,19 @@ export function PapersClient({ items, total }: { items: HubItem[]; total?: numbe
   const topics = useMemo(() => ["all", ...new Set(items.flatMap((item) => item.topics))], [items]);
   const shown = items.filter((item) => topic === "all" || item.topics.includes(topic));
   return (
-    <section className="grid">
+    <section>
       <div className="page-head">
-        <h1>{t.papers}</h1>
-        <span className="count-inline">{total ?? shown.length} {t.papers}</span>
+        <h1 className="page-name">{t.papers}</h1>
+        <span className="count-inline">
+          {total ?? shown.length} {t.papers}
+        </span>
       </div>
       <p className="quiet">{t.papersLead}</p>
-      <div className="meta">
+      <div className="filters">
         {topics.map((name) => (
           <button
             key={name}
-            className="btn"
+            className="topic"
             type="button"
             onClick={() => {
               setTopic(name);
@@ -37,12 +39,14 @@ export function PapersClient({ items, total }: { items: HubItem[]; total?: numbe
         ))}
       </div>
       {shown.slice(0, count).map((item) => (
-        <ItemCard key={item.id} item={item} />
+        <NewsRow key={item.id} item={item} compact />
       ))}
       {shown.length > count ? (
-        <button className="btn main" type="button" onClick={() => setCount((value) => value + PAGE)}>
-          {t.more}
-        </button>
+        <p>
+          <button className="btn main" type="button" onClick={() => setCount((value) => value + PAGE)}>
+            {t.more}
+          </button>
+        </p>
       ) : null}
     </section>
   );

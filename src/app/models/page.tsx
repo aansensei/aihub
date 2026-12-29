@@ -4,7 +4,7 @@ import { ModelsClient } from "@/components/ModelsClient";
 export const dynamic = "force-static";
 
 export default function ModelsPage() {
-  if (!catalogExists()) return <section className="panel"><p>No catalog yet.</p></section>;
+  if (!catalogExists()) return <p>No catalog yet.</p>;
   const seen = new Set<string>();
   const models = listModels().filter((model) => {
     if (!(model.sourceId === "openrouter" || model.contextTokens || model.priceIn)) return false;

@@ -4,7 +4,7 @@ import { TrendsClient } from "@/components/TrendsClient";
 export const dynamic = "force-static";
 
 export default function TrendsPage() {
-  if (!catalogExists()) return <section className="panel"><p>No catalog yet.</p></section>;
+  if (!catalogExists()) return <p>No catalog yet.</p>;
   const trends = listTrends();
   const weeks = [...new Set(trends.map((row) => row.week))].sort();
   const latestWeek = weeks.at(-1);

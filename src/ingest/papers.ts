@@ -1,6 +1,7 @@
 import Parser from "rss-parser";
 import { fetchJson, fetchText, sleep } from "./http";
-import { clip, firstSentence, stripHtml } from "../lib/sanitize";
+import { cleanRssTail } from "../lib/copytext";
+import { clip, firstSentence } from "../lib/sanitize";
 import { itemId } from "../lib/hash";
 import { inferTopics } from "./topics";
 import { ARXIV_CATS } from "./sources";
@@ -36,7 +37,7 @@ export async function fetchArxivCategory(cat: string): Promise<HubItem[]> {
     const link = entry.link || entry.id;
     const title = entry.title?.replace(/\s+/g, " ").trim();
     if (!link || !title) return [];
-    const body = stripHtml(entry.contentSnippet || entry.content || entry.summary || title);
+    const body = cleanRssTail(entry.contentSnippet || entry.content || entry.summary || title);
     const publishedAt = entry.isoDate || entry.pubDate || new Date().toISOString();
     return [{
       id: itemId(`arxiv-${cat}`, link),
@@ -64,7 +65,7 @@ export async function fetchArxivRssFallback(cat: string): Promise<HubItem[]> {
     const link = entry.link || entry.guid;
     const title = entry.title?.replace(/\s+/g, " ").trim();
     if (!link || !title) return [];
-    const body = stripHtml(entry.contentSnippet || entry.content || title);
+    const body = cleanRssTail(entry.contentSnippet || entry.content || title);
     return [{
       id: itemId(`arxiv-${cat}`, link),
       kind: "paper" as const,
@@ -90,7 +91,7 @@ export async function fetchHfDailyPapers(): Promise<HubItem[]> {
     const title = paper.title?.trim();
     if (!id || !title) return [];
     const url = arxivUrl(id);
-    const body = stripHtml(paper.summary || title);
+    const body = cleanRssTail(paper.summary || title);
     const authors = paper.authors?.map((author) => author.name || "").filter(Boolean);
     return [{
       id: itemId("hf-daily", url),

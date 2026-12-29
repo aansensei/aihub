@@ -13,4 +13,8 @@ describe("sanitize", () => {
   it("takes the first sentence", () => {
     expect(firstSentence("One thing. Two thing.")).toBe("One thing.");
   });
+
+  it("decodes numeric entities left in feed text", () => {
+    expect(stripHtml("I&#x27;ve seen A&#x2F;B")).toBe("I've seen A/B");
+  });
 });

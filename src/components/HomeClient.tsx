@@ -1,75 +1,62 @@
 "use client";
 
-import { sameText } from "@/lib/digest";
-import type { HubItem, RadarItem } from "@/lib/types";
-import { Constellation } from "./Constellation";
-import { ItemCard } from "./ItemCard";
+import { useMemo, useState } from "react";
+import { formatUtcDate } from "@/lib/dates";
+import type { HubItem } from "@/lib/types";
+import { NewsLead, NewsRow, NewsSecondary } from "./NewsItem";
 import { useCopy, usePrefs } from "./Providers";
 
-export function HomeClient({
-  items,
-  recent,
-  finding,
-  radarFinding,
-  findingTitle,
-  topics,
-  meta,
-}: {
-  items: HubItem[];
-  recent: HubItem[];
-  finding?: HubItem;
-  radarFinding?: RadarItem;
-  findingTitle?: string;
-  topics: { topic: string; count: number }[];
-  meta: { paperCount14d?: number; sourceOk?: number; tokensUsed?: number; tokenCap?: number } | null;
-}) {
+export function HomeClient({ items, generatedAt }: { items: HubItem[]; generatedAt?: string }) {
   const t = useCopy();
-  const { lastVisit } = usePrefs();
-  const fresh = recent.filter((item) => new Date(item.publishedAt).getTime() > lastVisit);
-  const worth = items.slice(0, 5);
+  const { lang, lastVisit } = usePrefs();
+  const [topic, setTopic] = useState("");
+  const topics = useMemo(() => [...new Set(items.flatMap((item) => item.topics))].slice(0, 8), [items]);
+  const shown = items.filter((item) => !topic || item.topics.includes(topic));
+  const lead = shown[0];
+  const pair = shown.slice(1, 3);
+  const rest = shown.slice(3);
+  const flags = shown.map((item) => new Date(item.publishedAt).getTime() > lastVisit);
+  const mixedAge = flags.some(Boolean) && flags.some((flag) => !flag);
+  const isNew = (item: HubItem) => mixedAge && new Date(item.publishedAt).getTime() > lastVisit;
+  const when = generatedAt || lead?.publishedAt;
 
   return (
     <>
-      <section className="hero panel today-hero">
-        <div className="today-copy">
-          <p className="quiet">{t.finding}</p>
-          {radarFinding ? (
-            <>
-              <p className="radar-company">{radarFinding.company}</p>
-              <h1>{findingTitle || radarFinding.problem}</h1>
-              {sameText(radarFinding.problem, findingTitle || "") ? null : (
-                <p className="readable">{radarFinding.problem}</p>
-              )}
-              <a className="btn" href={radarFinding.url} target="_blank" rel="noreferrer">
-                {t.source}
-              </a>
-            </>
-          ) : (
-            <>
-              <h1>{finding?.title ?? t.empty}</h1>
-              <p className="readable">{finding?.excerpt}</p>
-            </>
-          )}
-          <p>
-            <span className="giant">{fresh.length}</span> {t.newSince}
-          </p>
-          <p className="quiet">
-            {meta?.paperCount14d ?? 0} papers / 14d · {meta?.sourceOk ?? 0} sources · {t.tokens}: {meta?.tokensUsed ?? 0}/{meta?.tokenCap ?? 0}
-          </p>
+      <div className="dateline">
+        <p className="page-name">{t.today}</p>
+        {when ? <p className="when">{formatUtcDate(when, lang)}</p> : null}
+      </div>
+      {!lead ? <p className="quiet">{t.empty}</p> : <NewsLead item={lead} showNew={isNew(lead)} />}
+      {pair.length ? (
+        <div className="pair">
+          {pair.map((item) => (
+            <NewsSecondary key={item.id} item={item} showNew={isNew(item)} />
+          ))}
         </div>
-        <Constellation nodes={topics} />
-      </section>
-      <section className="grid">
-        <h2>{t.worth}</h2>
-        {worth.map((item) => (
-          <ItemCard
-            key={item.id}
-            item={item}
-            isNew={new Date(item.publishedAt).getTime() > lastVisit}
-            reason={`${item.sourceName} · ${item.topics.join(" · ")}`}
-          />
-        ))}
-      </section>
+      ) : null}
+      {rest.length ? (
+        <section className="wire">
+          <h2 className="section-label">{t.otherNews}</h2>
+          {rest.map((item) => (
+            <NewsRow key={item.id} item={item} showNew={isNew(item)} />
+          ))}
+        </section>
+      ) : null}
+      {topics.length ? (
+        <nav className="topics" aria-label={t.topicHint}>
+          {topics.map((name) => (
+            <button
+              key={name}
+              className="topic"
+              type="button"
+              aria-pressed={topic === name}
+              onClick={() => setTopic((cur) => (cur === name ? "" : name))}
+            >
+              {name}
+            </button>
+          ))}
+        </nav>
+      ) : null}
     </>
   );
 }

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi" data-sky="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI HUB · Hướng B · Trang chủ</title>
+  <link rel="icon" href="../../../public/favicon.svg">
+  <link rel="stylesheet" href="mockup.css">
+  <script>
+    try {
+      var sky = new URLSearchParams(location.search).get("sky");
+      if (sky === "night" || sky === "day") document.documentElement.dataset.sky = sky;
+    } catch (e) {}
+  </script>
+</head>
+<body class="dir-b page-home">
+  <header class="mast">
+    <a class="brand" href="b-home.html">
+      <img src="../../../public/favicon.svg" alt="">
+      <span><strong>AI HUB</strong><span>Đài Quan Sát</span></span>
+    </a>
+    <nav class="pages" aria-label="Chính">
+      <a href="b-home.html" aria-current="page">Hôm nay</a>
+      <a href="#radar">Radar</a>
+      <a href="#paper">Paper</a>
+      <a href="#digest">Bản tin</a>
+      <a href="#more">Thêm</a>
+    </nav>
+    <div class="tools">
+      <button class="tool" type="button" data-sky-button>Đêm</button>
+      <button class="tool" type="button">English</button>
+    </div>
+  </header>
+
+  <div class="scene" aria-hidden="true">
+    <img class="sun if-day" src="../../../public/art/sun.png" alt="">
+    <img class="moon if-night" src="../../../public/art/moon.png" alt="">
+    <i class="isle"></i>
+    <i class="obs"></i>
+    <i class="resident"></i>
+    <i class="clouds"></i>
+  </div>
+
+  <main class="desk">
+    <div class="news">
+      <p class="page-name">Hôm nay</p>
+      <p class="when" style="margin:4px 0 14px">Thứ Hai, 28 tháng 12, 2026</p>
+
+      <article class="lead">
+        <p class="kicker">GitHub Blog · 28 thg 12, 2026 · <span class="lamp">mới</span></p>
+        <h1 class="hed"><a href="b-detail.html">Re-architecting GitHub’s DNS: Building a simpler, more resilient stack</a></h1>
+        <p class="deck">When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward.</p>
+      </article>
+
+      <div class="pair">
+        <article>
+          <p class="kicker">Meta Engineering · 28 thg 12</p>
+          <h2 class="hed"><a href="b-detail.html">Astryx: Building a Design System With the Community</a></h2>
+          <p class="deck">In June 2026, we open-sourced Astryx, a design system built from eight years of lessons learned from our own internal usage at Meta.</p>
+        </article>
+        <article>
+          <p class="kicker">Netflix Tech · 28 thg 12</p>
+          <h2 class="hed"><a href="b-detail.html">From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog</a></h2>
+        </article>
+      </div>
+
+      <article class="row">
+        <div>
+          <p class="kicker">Google AI Blog · 28 thg 12</p>
+          <h3 class="hed"><a href="b-detail.html">6 ways to stick to your 2027 resolutions with Search</a></h3>
+          <p class="deck">See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.</p>
+        </div>
+        <button class="save" type="button" aria-label="Lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg></button>
+      </article>
+      <article class="row">
+        <div>
+          <p class="kicker">Google DeepMind · 27 thg 12</p>
+          <h3 class="hed"><a href="b-detail.html">Dedicated cryptanalysis safeguards for Gemini</a></h3>
+        </div>
+        <button class="save" type="button" aria-label="Lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg></button>
+      </article>
+      <article class="row">
+        <div>
+          <p class="kicker">Cloudflare · 23 thg 12</p>
+          <h3 class="hed"><a href="b-detail.html">Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation</a></h3>
+          <p class="deck">Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale.</p>
+        </div>
+        <button class="save" type="button" aria-label="Lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg></button>
+      </article>
+      <article class="row">
+        <div>
+          <p class="kicker">Dropbox Tech · 23 thg 12</p>
+          <h3 class="hed"><a href="b-detail.html">Shaping how AI tools save files: Building the MCP upload standard with Claude</a></h3>
+        </div>
+        <button class="save" type="button" aria-label="Lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3-5 3z"/></svg></button>
+      </article>
+    </div>
+
+    <aside class="rail" id="radar">
+      <section>
+        <h2>Radar</h2>
+        <article>
+          <p class="kicker">Cloudflare · 18 thg 12</p>
+          <h3 class="hed">Observing BGP during an RPKI outage</h3>
+          <p class="deck">On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks.</p>
+        </article>
+        <article>
+          <p class="kicker">Spotify · 27 thg 11</p>
+          <h3 class="hed">September 29 Outage Incident Report: What we learnt</h3>
+        </article>
+        <article>
+          <p class="kicker">Apple · 17 thg 12</p>
+          <h3 class="hed">Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation</h3>
+        </article>
+      </section>
+      <section>
+        <h2>Model mới</h2>
+        <article>
+          <p class="kicker">NanoGPT · 28 thg 12</p>
+          <h3 class="hed">GLM 5.4 Uncensored</h3>
+          <p class="spec"><span>context 1.048.576</span><span>0.4 / 2</span></p>
+        </article>
+        <article>
+          <p class="kicker">MoonshotAI · 25 thg 12</p>
+          <h3 class="hed">Kimi K3.2 Flash</h3>
+          <p class="spec"><span>context 1.048.576</span><span>0.3 / 1.2</span></p>
+        </article>
+        <article>
+          <p class="kicker">Anthropic · 21 thg 12</p>
+          <h3 class="hed">Claude Opus 5.6</h3>
+          <p class="spec"><span>context 1.000.000</span><span>4 / 20</span></p>
+        </article>
+      </section>
+      <section>
+        <h2>Chủ đề</h2>
+        <nav class="topics" aria-label="Chủ đề">
+          <button class="topic" type="button">agents</button>
+          <button class="topic" type="button">systems</button>
+          <button class="topic" type="button">vision</button>
+          <button class="topic" type="button">reasoning</button>
+        </nav>
+      </section>
+    </aside>
+  </main>
+
+  <nav class="dock" aria-label="Điện thoại">
+    <a href="b-home.html" aria-current="page">Hôm nay</a>
+    <a href="#radar">Radar</a>
+    <a href="#paper">Paper</a>
+    <a href="#search">Tìm</a>
+    <button type="button">Thêm</button>
+  </nav>
+
+  <script>
+    document.querySelector("[data-sky-button]").addEventListener("click", function () {
+      var next = document.documentElement.dataset.sky === "night" ? "day" : "night";
+      document.documentElement.dataset.sky = next;
+      this.textContent = next === "night" ? "Ngày" : "Đêm";
+    });
+    if (document.documentElement.dataset.sky === "night") {
+      document.querySelector("[data-sky-button]").textContent = "Ngày";
+    }
+  </script>
+</body>
+</html>
