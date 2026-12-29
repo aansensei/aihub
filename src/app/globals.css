@@ -186,8 +186,8 @@ main:has(.timeline) { width: min(100% - 40px, 1040px); }
 .detail .body { font: 400 1.125rem/1.7 var(--read); max-width: 68ch; }
 .actions { display: flex; gap: 8px; align-items: center; margin: 22px 0; flex-wrap: wrap; }
 .related { margin-top: 28px; padding-top: 12px; border-top: 2px solid var(--ink); }
-.related a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-.related .hed { font-size: 1.05rem; }
+.related a { display: grid; gap: 4px; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.related .hed { font-size: 1.05rem; margin: 0; }
 
 .page-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; margin-bottom: 8px; }
 .count-inline { font: 600 0.92rem/1.2 var(--ui); color: var(--soft); }
@@ -229,7 +229,7 @@ blockquote { margin: 10px 0 0; padding: 0 0 0 14px; border-inline-start: 3px sol
 .model-card dt { color: var(--soft); font-size: .85rem; }
 .model-card dd { margin: 0; text-align: end; }
 .model-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
-.model-actions a, .radar-case a, .source-table a, .related a {
+.model-actions a, .radar-case a, .source-table a {
   min-height: 44px; display: inline-flex; align-items: center;
 }
 .model-toolbar, .radar-toolbar, .digest-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
@@ -291,7 +291,8 @@ form.stack .btn.main, .empty-state .btn { width: max-content; }
   .pair article + article { border-top: 1px solid var(--line); }
   .news-row, .row { grid-template-columns: 1fr 44px; }
   .news-row .when, .row .when { grid-column: 1 / -1; }
-  .lead .hed, .detail h1, .detail .hed { font-size: 1.35rem; }
+  .lead .hed, .detail h1 { font-size: 1.35rem; }
+  .related .hed { font-size: 1.05rem; }
   .pair .hed { font-size: 1.05rem; }
   .deck, .readable, .body, .detail .body { font-size: 17px; }
   .more-sheet {

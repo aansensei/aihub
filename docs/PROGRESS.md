@@ -111,9 +111,10 @@ AanSensei chose Direction A. The home page is an editorial front: short sky band
 RSS trailers and title-echo summaries are cleaned in one helper with tests. Existing `data/` files were not edited.
 
 Remaining visual notes, without scores:
-- Catalog dates currently end on 26 Dec 2026, so the front page cannot show a 28 Dec lead.
-- Digest Radar is empty because no non-hiring card falls inside the catalog's last seven days.
+- Netflix's secondary story stays silent because the source excerpt only repeats the title.
 - Model comparison still uses a horizontal timeline, which is denser than the news rows.
 - Source URLs wrap on a narrow phone.
+- Radar's featured card is tall on a 390px phone, so the original-article button sits below the first screen.
+- Related items on a generic OpenAI post stay inside that source.
 
-Screenshots for 1366, 768, and 390, day and night, are in `docs/screenshots/`. Previous home, detail, papers, radar, and digest shots are in `docs/screenshots/before/`.
+Screenshots for 1366, 768, and 390, day and night, are in `docs/screenshots/`. Previous home, detail, papers, radar, and digest shots are in `docs/screenshots/before/`. Headless checks found no overflow at 360px, tap targets at least 44px, and text contrast at least 4.5:1. Home shows 4 titles at 1366x860 and 3 at 390x844. Papers shows 6 titles at 1366x860.

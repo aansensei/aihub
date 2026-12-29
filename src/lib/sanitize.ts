@@ -22,7 +22,12 @@ export function stripHtml(input: string): string {
 
 export function clip(text: string, max: number): string {
   if (text.length <= max) return text;
-  return `${text.slice(0, max - 1).trim()}…`;
+  const budget = Math.max(1, max - 1);
+  let sliced = text.slice(0, budget).trimEnd();
+  const lastSpace = sliced.lastIndexOf(" ");
+  // A hard cut often lands inside a word, which reads as a broken excerpt.
+  if (lastSpace > 0) sliced = sliced.slice(0, lastSpace);
+  return `${sliced.trim()}…`;
 }
 
 export function firstSentence(text: string): string {

@@ -10,6 +10,10 @@ describe("sanitize", () => {
     expect(clip("abcdef", 4).endsWith("…")).toBe(true);
   });
 
+  it("clips on a word boundary", () => {
+    expect(clip("open contribution, and interfaces created", 40)).toBe("open contribution, and interfaces…");
+  });
+
   it("takes the first sentence", () => {
     expect(firstSentence("One thing. Two thing.")).toBe("One thing.");
   });

@@ -47,6 +47,16 @@ describe("copy text", () => {
     expect(displaySummary("Transforming raw NMR spectra into precise molecular structures", "General Science")).toBe("");
   });
 
+  it("does not cut a displayed summary inside a word", () => {
+    const title = "Astryx: Building a Design System With the Community";
+    const summary =
+      "In June 2026, we open-sourced Astryx, a design system built from eight years of lessons learned from our own internal usage at Meta. Astryx rebuilds that foundation for customization, open contribution, and interfaces created by both people and AI agents.";
+    const shown = displaySummary(title, summary);
+    expect(shown.endsWith("…")).toBe(true);
+    expect(shown).not.toMatch(/\binterfaces c…$/);
+    expect(shown).toMatch(/interfaces…$/);
+  });
+
   it("returns source body on the detail page without inventing text", () => {
     const title = "Serving notes";
     expect(displayBody(title, "GPU serving still hits a latency bottleneck at peak traffic.")).toContain("latency bottleneck");
