@@ -59,7 +59,7 @@ export function ModelsClient({ models }: { models: ModelRecord[] }) {
             <option value="">{t.all}</option>
             {vendors.map((name) => <option key={name}>{name}</option>)}
           </select></label>
-          <a className="btn" href="#comparison">{t.compare} {picked.length}/4</a>
+          {picked.length ? <a className="btn" href="#comparison">{t.compare} {picked.length}/4</a> : null}
         </div>
         <div className="timeline" ref={scroller} tabIndex={0} aria-label={t.modelsLead}
           onPointerDown={(event) => {
@@ -114,7 +114,7 @@ export function ModelsClient({ models }: { models: ModelRecord[] }) {
           </section>)}
         </div>
       </div>
-      <section id="comparison" className="compare-table">
+      <section id="comparison" className="compare-table" hidden={!picked.length}>
         <div className="model-toolbar"><h2 className="section-label">{t.compare}</h2><span aria-live="polite">{picked.length}/4</span>{picked.length ? <button type="button" className="btn" onClick={() => setPicked([])}>{t.clear}</button> : null}</div>
         {compared.length >= 2 ? (
           <table><thead><tr><th scope="col">{t.models}</th>{compared.map((model) => <th scope="col" key={model.id}>{model.name}</th>)}</tr></thead>

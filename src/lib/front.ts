@@ -31,7 +31,12 @@ export function pickRelated(item: HubItem, catalog: HubItem[], limit = 3): HubIt
     })
     .filter((row) => row.score > 0)
     .sort((a, b) => b.score - a.score || b.other.publishedAt.localeCompare(a.other.publishedAt));
-  const picked = uniqueById(scored.map((row) => row.other)).slice(0, limit);
+  // One slot for the same source, so a generic post still links across publishers.
+  const ranked = uniqueById(scored.map((row) => row.other));
+  const own = ranked.filter((other) => other.sourceId === item.sourceId);
+  const outside = ranked.filter((other) => other.sourceId !== item.sourceId);
+  const spare = outside.length ? own.slice(0, 1) : own;
+  const picked = ranked.filter((other) => other.sourceId !== item.sourceId || spare.includes(other)).slice(0, limit);
   if (picked.length >= limit) return picked;
   const fill = catalog
     .filter((other) => other.id !== item.id && other.kind === item.kind && !picked.some((row) => row.id === other.id))

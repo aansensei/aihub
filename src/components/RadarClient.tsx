@@ -160,12 +160,12 @@ export function RadarClient({ cards, clusters }: { cards: RadarCardView[]; clust
           <h2 className="hed">{featured.title}</h2>
           <ProblemLine card={featured} />
           {featuredQuote ? <blockquote className="readable">{featuredQuote}</blockquote> : null}
-          <RadarFields card={featured} />
           <p>
             <a className="origin" href={featured.url} target="_blank" rel="noreferrer">
               {t.readOrigin}
             </a>
           </p>
+          <RadarFields card={featured} />
         </article>
       )}
       {shown.slice(1, count).map((card) => {

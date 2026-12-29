@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCopy, usePrefs } from "./Providers";
 import { CommandPalette } from "./CommandPalette";
+import { LangIcon, MoonIcon, SunIcon } from "./Icons";
 import { Scene } from "./Scene";
 
 const MAIN = [
@@ -53,6 +54,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const [more, setMore] = useState(false);
   const [night, setNight] = useState(false);
   const [narrow, setNarrow] = useState(false);
+  const [sheetLeft, setSheetLeft] = useState(0);
 
   useEffect(() => {
     const sync = () => {
@@ -114,22 +116,42 @@ export function Shell({ children }: { children: React.ReactNode }) {
               {t[key]}
             </Link>
           ))}
-          <button className="more-link" type="button" aria-expanded={more} onClick={() => setMore((value) => !value)}>
+          <button
+            className="more-link"
+            type="button"
+            aria-expanded={more}
+            onClick={(event) => {
+              setSheetLeft(event.currentTarget.offsetLeft);
+              setMore((value) => !value);
+            }}
+          >
             {t.moreNav}
           </button>
         </nav>
         <div className="tools">
-          <button className="tool" type="button" onClick={turnSky}>
-            {night ? t.day : t.night}
+          <button
+            className="tool"
+            type="button"
+            onClick={turnSky}
+            aria-label={night ? t.day : t.night}
+            title={night ? t.day : t.night}
+          >
+            {night ? <SunIcon /> : <MoonIcon />}
           </button>
-          <button className="tool" type="button" onClick={() => setLang(lang === "vi" ? "en" : "vi")}>
-            {t.lang}
+          <button
+            className="tool"
+            type="button"
+            onClick={() => setLang(lang === "vi" ? "en" : "vi")}
+            aria-label={t.lang}
+            title={t.lang}
+          >
+            <LangIcon code={lang === "vi" ? "EN" : "VI"} />
           </button>
         </div>
       </header>
       <Scene />
       {more ? (
-        <nav className="more-sheet" aria-label={t.moreNav}>
+        <nav className="more-sheet" aria-label={t.moreNav} style={narrow ? undefined : { left: sheetLeft, right: "auto" }}>
           {extra.map(([href, key]) => (
             <Link key={href} href={href} aria-current={current(path, href)} onClick={() => setMore(false)}>
               {t[key]}

@@ -96,4 +96,18 @@ describe("front page picks", () => {
     expect(related).toHaveLength(3);
     expect(related.some((row) => row.id === "a")).toBe(false);
   });
+
+  it("keeps one related slot for the same source when others match", () => {
+    const current = item({ id: "a", title: "A", topics: ["general"], sourceId: "openai" });
+    const catalog = [
+      current,
+      item({ id: "b", title: "B", topics: ["general"], sourceId: "openai" }),
+      item({ id: "c", title: "C", topics: ["general"], sourceId: "openai" }),
+      item({ id: "d", title: "D", topics: ["general"], sourceId: "meta" }),
+      item({ id: "e", title: "E", topics: ["general"], sourceId: "github" }),
+    ];
+    const related = pickRelated(current, catalog, 3);
+    expect(related.filter((row) => row.sourceId === "openai")).toHaveLength(1);
+    expect(related).toHaveLength(3);
+  });
 });

@@ -43,7 +43,7 @@ export function SourcesClient({
                 <td data-label={t.lastRun}>{formatUtcDateTime(source.lastRunAt, lang)}</td>
                 <td>
                   <a href={source.url} target="_blank" rel="noreferrer">
-                    {source.url}
+                    {new URL(source.url).hostname}
                   </a>
                 </td>
               </tr>
